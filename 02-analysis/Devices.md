@@ -13,7 +13,7 @@
 | RockwellAuto_05:29:80 | . | e4:90:69:05:29:80 | Switch | . |
 | RockwellAuto_05:29:85 | . | e4:90:69:05:29:85 | Switch | . |
 | MitsubishiEl_22:5c:dd | 192.168.127.30 | 10:4b:46:22:5c:dd | . | . |
-| MitsubishiEl_2d:ba:c1 | 192.168.127.31 | 28:e9:8e:2d:ba:c1 | . | . |
+| MitsubishiEl_2d:ba:c1 | 192.168.127.31 | 28:e9:8e:2d:ba:c1 | Compromised with `macof` | . |
 | MitsubishiEl_e0:69:ce | 192.168.127.33 | 38:e0:8e:e0:69:ce | Mitsubishi GOT3 HMI | . |
 | (possible attacker) | 192.168.127.126 | 52:5d:c9:36:7e:c6 | performed nmap | . |
 
