@@ -7,7 +7,7 @@
 | SiemensIndus_a1:c1:a6 | 192.168.127.11 | . | S7-1200 V4 | . |
 | SiemensIndus_03:bc:0a | 192.168.127.13 | e0:dc:a0:03:bc:0a | . | .|
 | MitsubishiEl_bc:51:29 | 192.168.127.20 | 58:52:8a:bc:51:29 | PLC1 (FX5U) (ModbusTCP client)| . |
-| MitsubishiEl_bc:51:2b | 192.168.127.21 | 58:52:8a:bc:51:2b | PLC2 (FX5U) (ModbusTCP server)| . |
+| MitsubishiEl_bc:51:2b | 192.168.127.21 | 58:52:8a:bc:51:2b | PLC2 (FX5U) (**ModbusTCP server**)| . |
 | MitsubishiEl_f4:dc:5d | 192.168.127.23 | 58:52:8a:f4:dc:5d | . | . |
 | MitsubishiEl_e0:04:e2 | 192.168.127.24 | . | Mitsubishi GOT2 HMI | . |
 | RockwellAuto_05:29:80 | . | e4:90:69:05:29:80 | Switch | . |

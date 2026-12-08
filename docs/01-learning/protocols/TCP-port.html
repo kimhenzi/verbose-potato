@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>tcp-port – Verbose Potato</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e3b6304807752e699624c4037db73bf8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Verbose Potato</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="tcp-port-502" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-502">TCP Port 502</h2>
+<p>The complete Modbus TCP/IP Application Data Unit is embedded into the data field of a standard TCP frame and sent via TCP to well-known system port 502, which is specifically reserved for Modbus applications.</p>
+<p>Modbus TCP/IP clients and servers listen and receive Modbus message over Ethernet via port 502.</p>
+<p>(Sources: Introduction to Modbus TCP/IP)</p>
+</section>
+<section id="tcp-port-139" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-139">TCP Port 139</h2>
+<p>The original SMB port, running as an application-layer protocol over NetBIOS on local Windows networks. Windows 2000 introduced port 445 as a replacement, and most modern environments have phased out port 139 in favour of it.</p>
+<p>If port 139 is open anywhere on your network, you’re carrying legacy attack surface you probably don’t need. NetBIOS-based traffic has no signing or encryption backstop of its own, which is exactly what let EternalBlue-class exploits spread unchecked in attacks like WannaCry.</p>
+<p>Port 445 is more defensible, but only if SMB signing is enabled; otherwise, it’s exposed to the same relay and privilege-escalation techniques behind CVE-2025-33703.</p>
+<p>(Sources: Netwrix)</p>
+</section>
+<section id="tcp-port-3389" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-3389">TCP Port 3389</h2>
+<section id="rdp-remote-desktop-protocol" class="level3">
+<h3 class="anchored" data-anchor-id="rdp-remote-desktop-protocol">RDP (Remote Desktop Protocol)</h3>
+<p>A proprietary protocol developed by MS which provides a user with a graphical interface to connect to another computer over a network connection - By default, the server listens on <strong>TCP port 3389</strong> and <strong>UDP port 3389</strong>.</p>
+<p>(Sources: Wikipedia)</p>
+</section>
+</section>
+<section id="tcp-port-135" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-135">TCP Port 135</h2>
+<p>The <strong>RCP</strong> endpoint mapper for Windows hosts. It helps clients find the right <strong>remote procedure call (RPC)</strong> service before a later connection is made, so it is a coordination point rather than the payload channel itself. That makes it part of the trust path for remote management and remote execution workflows.</p>
+<section id="rpc-remote-procedure-call" class="level3">
+<h3 class="anchored" data-anchor-id="rpc-remote-procedure-call">RPC (Remote Procedure Call)</h3>
+<p>(In distributed computing) an action in which a computer causes a procedure (subroutine) to execute in a different address space of the current process (commonly on another computer on a shared computer network), which is written as if it were a normal (local) procedure call, without the programmer explicitly writing the details for the remote interaction.</p>
+</section>
+<section id="security" class="level3">
+<h3 class="anchored" data-anchor-id="security">Security</h3>
+<p>Because it brokers service discovery for RPC, port 135 should be treated as an entry point with security significance even when another por such as <strong>445</strong> is already blocked. If it remains reachable where it is not needed, it can still help an attacker enumerate services, map the host, or reach follow-on management functions.</p>
+<p>(Sources: nhimg.org)</p>
+</section>
+</section>
+<section id="tcp-port-5357" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-5357">TCP Port 5357</h2>
+<p><strong>WSDAPI (Web Services on Devices API)</strong> uses TCP port 5357 for HTTP traffic and TCP port 5358 for HTTPS traffic by default. These ports are reserved for lower privilege processes through a URL reservation in HTTP.sys, and are also reserved with IANA. (Sources: Microsoft Learn)</p>
+<section id="used-for" class="level3">
+<h3 class="anchored" data-anchor-id="used-for">Used for:</h3>
+<ul>
+<li>Windows <strong>network device discovery</strong> over WSD – finding and using WSD printers, scanners, and other devices via the Web Services on devices API</li>
+<li>Letting a PC advertise itself to other devices on the LAN.</li>
+<li>Port 5357 is opened on Windows (Vista, 7, 8, 10, and 11) by WSDAPI.</li>
+</ul>
+</section>
+<section id="common-risks" class="level3">
+<h3 class="anchored" data-anchor-id="common-risks">Common Risks</h3>
+<ul>
+<li><strong>Information disclosure / fingerprinting:</strong> WSD device metadata leaks hostnames, OS and device model, and the presence of WSD printers/scanners.
+<ul>
+<li>An open 5357 is also a reliable <em>“this is a Windows host with Network Discovery on”</em> signal during recon – low severity on its own, but useful for profiling.</li>
+</ul></li>
+<li>A historic WSDAPI RCE: On Windows Vista and Server 2008, a crafted WSD packet could trigger remote code execution.
+<ul>
+<li><strong>CVE-2009-2512 (MS09-063)</strong> – The Web Service on Devices API Memory Corruption Vulnerability.
+<ul>
+<li>WSDAPI does not correctly validate the headers of a received WSD message, so a specially crafted packet to TCP 5357/5358 could allow remote code execution with full control of the system.</li>
+<li>Only attackers on the local subnet can exploit it</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>(Sources: PentestPad)</p>
+</section>
+</section>
+<section id="tcp-port-4840" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-4840">TCP Port 4840</h2>
+<p>Default port for <strong>OPC UA (Open Platform Communications Unified Architecture)</strong>, the modern, vendor-neutral protocol that has become interoperability backbone of Industry 4.0 and the Industrial Internet of Things (IIoT).</p>
+<section id="opc-ua-open-platform-communications-unified-architecture" class="level3">
+<h3 class="anchored" data-anchor-id="opc-ua-open-platform-communications-unified-architecture">OPC UA (Open Platform Communications Unified Architecture)</h3>
+<ul>
+<li>OPC UA is the successor to the old Windows-and-DCOM-bound OPC Classic, and it is how PLCs, SCADA system, MES (Manufacturing Execution System), and historians from different vendors exchange process data on a plant floor.</li>
+<li>Exists specifically so that SCADA/HMI, a MES, a data historian, or a cloud/IIoT gateway can pull live data out of PLCs and controllers and push commands back – across vendors and across the IT/OT boundary.</li>
+</ul>
+</section>
+<section id="common-risks-1" class="level3">
+<h3 class="anchored" data-anchor-id="common-risks-1">Common Risks</h3>
+<ul>
+<li><strong><code>SecurityPolicy=None</code> + Anonymous access:</strong> The dominant risk.
+<ul>
+<li>OPC UA’s authentication, signing, and encryption are optional SecurityPolicies, and in the field they are very frequently left off.</li>
+</ul></li>
+<li>Full address-space exposure: Once connected, an attacker can browse the entire node tree, enumerating every variable, object, and method the server exposes – effectively a live map of the process and its tags.</li>
+</ul>
+<p>(Sources: PentestPad)</p>
+</section>
+</section>
+<section id="tcp-port-102" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-102">TCP Port 102</h2>
+<p>Lets industrial control systems (ICS) communicate over the Internet using the <strong>ISO Transport Service</strong> over TCP/IP protocol. This allows applications access to the benefits of both the ISO Transport protocol and the TCP/IP protocol.</p>
+<section id="background" class="level3">
+<h3 class="anchored" data-anchor-id="background">Background</h3>
+<p>Many industrial control systems use the ISO Transport protocol when communicating with each other because of its <strong>package-oriented tranfer</strong> of data. - This type of data transfer is preferable over TCP/IP and its streaming transfer of data. - However, the ISO Transport protocol lacks the ability to route data over the Internet, hence need to combine the two protocols.</p>
+<p>The ISO Transport Service over TCP/IP protocol allows systems to use both the ISO Transport protocol and the TCP/IP protocol. It implements this by transferring data over port 102 between a client and a server.</p>
+</section>
+<section id="used-for-1" class="level3">
+<h3 class="anchored" data-anchor-id="used-for-1">Used For</h3>
+<p>Transfer data between industrial control systems, such as those available from <strong>Siemens</strong>. This allows you to transfer data using packages and route it over the Internet.</p>
+<p>(Sources: CBT Nuggets)</p>
+</section>
+</section>
+<section id="tcp-port-5900" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-5900">TCP Port 5900</h2>
+<section id="vcn-virtual-network-computing-protocol" class="level3">
+<h3 class="anchored" data-anchor-id="vcn-virtual-network-computing-protocol">VCN (Virtual Network Computing) Protocol</h3>
+<p>A cross-platform remote access protocol.</p>
+<p>(Sources: Hosting B2B)</p>
+</section>
+</section>
+<section id="tcp-port-995" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-995">TCP Port 995</h2>
+<p>The default port for POP3 over SSL/TLS (POP3S)</p>
+<p>Major providers use it: Gmail, Outlook/Microsoft 365, and Yahoo Mail</p>
+<p>Attackers commonly target this port for credential brute-force against POP3S login when the service is exposed to the internet.</p>
+<p>(Sources: Internet-Security.com)</p>
+</section>
+<section id="tcp-port-21" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-21">TCP Port 21:</h2>
+<section id="ftp-file-transfer-protocol" class="level3">
+<h3 class="anchored" data-anchor-id="ftp-file-transfer-protocol">FTP (File Transfer Protocol)</h3>
+<p>An old protocol and its control channel is frequently associated with legacy file movement, administrative workflows, and unmanaged internet exposure.</p>
+<p>Even when the service is intended for a narrow business purpose, an open listenre can reveal operational detail and expand the reachable attack surface.</p>
+<p>(Sources: nhimg.org)</p>
+</section>
+</section>
+<section id="tcp-port-3306" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-3306">TCP Port 3306</h2>
+<section id="mysql-database-connection" class="level3">
+<h3 class="anchored" data-anchor-id="mysql-database-connection">MySQL database connection</h3>
+<p>(Sources: nhimg.org)</p>
+</section>
+</section>
+<section id="tcp-port-25" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-25">TCP Port 25</h2>
+<section id="smtp" class="level3">
+<h3 class="anchored" data-anchor-id="smtp">SMTP</h3>
+<p>The standard network port for server-to-server email transfer.</p>
+<ul>
+<li>Attackers abuse it for spam, phishing delivery, and mail relay abuse when controls are weak.</li>
+</ul>
+<p>(Sources: nhimg.org)</p>
+</section>
+</section>
+<section id="tcp-port-111" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-111">TCP Port 111</h2>
+<p>Dedicated to the <strong>Remote Procedure Call (RPC)</strong> portmapper service, which allows RPC clients to discover what ports RPC services are available.</p>
+<p>The RPC portmapper service allows RPC services on <strong>UNIX-like systems</strong> to register at which ports their services are available so that RPC clients can call them.</p>
+<p>(Sources: CBT Nuggets)</p>
+</section>
+<section id="tcp-port-554" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-554">TCP Port 554</h2>
+<section id="rtsp-real-time-streaming-protocol" class="level3">
+<h3 class="anchored" data-anchor-id="rtsp-real-time-streaming-protocol">RTSP (Real-Time Streaming Protocol)</h3>
+<p>Used for controlling live video and audio streams from IP cameras, NVRs (Network Video Recorder), DVRs (Digital Video Recorder), and media servers</p>
+<p>In the real world, an open port 554 almost always means one thing: an IP camera, NVR/DVR, or media server exposing a live video feed. That’s why it’s one of the first ports worth chasing on any host – if the stream isn’t locked down, anyone who can reacy 554 can watch it.</p>
+<p>(Sources: PentestPad)</p>
+</section>
+</section>
+<section id="tcp-port-993" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-993">TCP Port 993</h2>
+<section id="imaps-imap-over-ssl" class="level3">
+<h3 class="anchored" data-anchor-id="imaps-imap-over-ssl">IMAPS (IMAP over SSL)</h3>
+<p>The same Internet Message Access Protocol that runs in cleartext on port 143, but wrapped in TLS from the very first byte.</p>
+<p>An open port 993 is rarely about breaking the encryption; it is about what the encryption doesn’t cover – the credentials in front of the tunnel and the mailbox behind it.</p>
+<p>IMAPS is how most mail clients are meant to <strong>read</strong> mail.</p>
+<p>(Sources: PentestPad)</p>
+</section>
+</section>
+<section id="tcp-port-8080" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-8080">TCP Port 8080</h2>
+<section id="an-alternate-http-listener" class="level3">
+<h3 class="anchored" data-anchor-id="an-alternate-http-listener">An alternate HTTP listener</h3>
+<p>A commonly used alternative <strong>HTTP</strong> port for web applications, proxies and administration interfaces. Because it often hosts non-production or management services, it is frequently exposed with weak authentication or outdated software.</p>
+</section>
+<section id="security-risks" class="level3">
+<h3 class="anchored" data-anchor-id="security-risks">Security Risks</h3>
+<p>A management interface on 8080 can reveal version banners, default login flows, dianostic endpoints or administrative functions that attackers can enumerate and abuse.</p>
+<p>(Sources: nhimg.org)</p>
+</section>
+</section>
+<section id="tcp-port-1723" class="level2">
+<h2 class="anchored" data-anchor-id="tcp-port-1723">TCP Port 1723</h2>
+<section id="pptp-point-to-point-tunneling-protocol" class="level3">
+<h3 class="anchored" data-anchor-id="pptp-point-to-point-tunneling-protocol">PPTP (Point-to-Point Tunneling Protocol)</h3>
+<p>The control channel for PPTP VPNs, a legacy Microsoft VPN with cryptographically broken authentication (data rides GRE, Generic Routing Encapsulation)</p>
+<p>(Sources: PentestPad)</p>
+</section>
+</section>
+<section id="span-port-switched-port-analyser-port" class="level2">
+<h2 class="anchored" data-anchor-id="span-port-switched-port-analyser-port">SPAN port (Switched Port Analyser port)</h2>
+<p>A network switch port configured to receive mirrored traffic from one or more switch ports, interfaces, or VLANs for monitoring, packet analysis, and troubleshooting.</p>
+<p>SPAN ports allow monitoring tools to observe live traffic without requiring inline deployment or direct interference with production forwarding paths.</p>
+<p>SPAN ports are commonly used to feed packet analysers, IDS platforms, network-detection systems, packet brokers, and forensic-monitoring tools.</p>
+<p>SPAN ports are especially useful for inspecting internal east-west traffic that may not be visible through perimeter monitoring alone.</p>
+<section id="how-span-ports-work" class="level3">
+<h3 class="anchored" data-anchor-id="how-span-ports-work">How SPAN ports work</h3>
+<p>A switch duplicates selected packets internally and forwards the mirrored traffic to a designated monitoring port connected to analysis tools.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

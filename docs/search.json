@@ -84,11 +84,46 @@
     "text": "Common uses\ntcpdump prints the contents of network packets. It can write packets to standard output or a file.\nIt is also possible to use tcpdump for the specific purpose of intercepting and displaying the communications of another user or computer. A user with the necessary privileges on a system acting as a router or gateway through which unencrypted traffic such as Telnet or HTTP passes can use tcpdump to view login IDs, passwords, the URLs and content of websites being viewed, or any other unencrypted information.\nThe user may apply a BPF-based filter to limit the number of packets seen by tcpdump; this renders the output more usable on networks with a high volume of traffic.\n(Sources: Wikipedia)"
   },
   {
-    "objectID": "01-learning/protocols/UDP.html",
-    "href": "01-learning/protocols/UDP.html",
-    "title": "User Datagram Protocol",
+    "objectID": "01-learning/tools/macof.html",
+    "href": "01-learning/tools/macof.html",
+    "title": "MAC Overflow",
     "section": "",
-    "text": "User Datagram Protocol\nOne of the core communication protocols of the Internet protocol suite used to send messages (transported as datagrams in packets) to other hosts on an Internet Protocol (IP) network.\nWithin an IP network, UDP does not require prior communication to set up communication channels or data paths.\nUDP is a connectionless protocol, meaning that messages are sent without performing a handshake or otherwise establishing a shared connection, and each host is not expected to keep track of what it has sent.\nUDP provides checksums for data integrity, and port numbers for addressing different functions at the source and destination of the datagram.\nIt does not guarantee of successful delivery, indicate the original ordering, or detect duplication, thus exposing the user’s program to any unreliability of the underlying network.\n(Sources: Wikipedia)\n\nUDP port 4000\nThe Internet Assigned Numbers Authority (IANA) registers port 4000 for terabase. (Sources: AuditMyPC)\n\n\nUDP port 1947\nIn practice, port 1947 belongs to Sentinel HASP(Hardware Against Software Piracy), a hardware-based software licensing system used by thousand of commercial applications worldwide.\nCommon on corporate networks, engineering workstations, and any environment where expensive specialised software is licensed per-seat.\n\nWhat Actually Runs Here\nA vendor ships their software with a USB dongle (the hardware key). When the software starts, it contacts the HASP License Manager running on your machine – or on a license server across the network – to verify the dongle is present and the license is valid. Without that confirmation, the software refuses to run. Port 1947 is the address of that conversation.\nThe protocol uses both TCP and UDP: - UDP 1947: Broadcast discovery (“Is there a license server out there?”) - TCP 1947: Once a server is found, all actual license communication moves here. (Sources: Connected Systems)"
+    "text": "A tool from the dsniff package (a set of password sniffing and network traffic analysis tools written by security researcher and startup founder Dug Song to parse different application protocols and extract relevant information)"
+  },
+  {
+    "objectID": "01-learning/tools/macof.html#options",
+    "href": "01-learning/tools/macof.html#options",
+    "title": "MAC Overflow",
+    "section": "Options",
+    "text": "Options\n\n-i *interface: Specify the interface to send on.\n-s *src* / -d *dst*: Specify source/destination IP address.\n-e *tha*: Specify target hardware address.\n-x *sport*: Specify TCP source port.\n-y *dport*: Specify TCP destination port.\n-n *times*: Specify the number of packets to send.\n\nValues for any options left unspecified will be generated randomly.\n(Sources: Ubuntu Manpage)\nOne of the standard tools used to run MAC flooding attack (the local network with random MAC addresses, causing some switchees to fail open in repeating mode, facilitate sniffing) - Network sniffing: an adversary places an interface into a position to passibely collect credentials and other data crossing the wire"
+  },
+  {
+    "objectID": "01-learning/tools/macof.html#mac-flooding-attack",
+    "href": "01-learning/tools/macof.html#mac-flooding-attack",
+    "title": "MAC Overflow",
+    "section": "MAC Flooding Attack",
+    "text": "MAC Flooding Attack\n\nOverwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.\nThe attack exhausts a finite content addressable memory (CAM) table, usually with the macof tool, until the switch fails open.\nMAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.\n\nA MAC flooding attack deliberately exhausts a switch’s MAC address table by sending frames with numerous spoofed source MAC addresses. Once the table is full, the switch may be unable to learn legitimate MAC addresses. Frames destined for MAC addresses that are not in the table are then treated as unknown unicast traffic and flooded to all forwarding ports in the relevant VLAN.\n(Sources: Secure W2)"
+  },
+  {
+    "objectID": "01-learning/tools/macof.html#output-from-the-macof-program",
+    "href": "01-learning/tools/macof.html#output-from-the-macof-program",
+    "title": "MAC Overflow",
+    "section": "Output from the macof program",
+    "text": "Output from the macof program\nMacof generates between between 10,000 and 15,000 packets per second. Each packet is sent with random source and destination IP address. Also source and destination MAC address is different for each Ethernet frame\n\nLeading 0.0.0.0\nAll the attacker needs to do is poison switch with many fake MAC addresses that fills up entire MAC address table. Switch learns these fake MAC addresses and fake frames are also flooded to all switch ports in particular VLAN.\n(Sources: brezular.com)"
+  },
+  {
+    "objectID": "01-learning/protocols/TCP.html",
+    "href": "01-learning/protocols/TCP.html",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "Multiplexing service that may be accessed with a network protocol to contact any one of a number of available TCP services of a host on a single, well-known port number.\n\n\nA host may connect to a server that supports the TCPMUX protocol on TCP port 1.\n\nPort 1 is the first assigned port in the entire Internet port registry. While port 0 is reserved as a wildcard, a placeholder the OS uses when you say “give me any available port,” port 1 is the first door that was deliberately given a name and a purpose. It runs TCPMUX, the TCP Port Service Multiplexer, a protocol that lets a client connect to a single port and ask for any service by name. The idea was simple: instead of memorising that FTP lives on port 21 and SMTP lives on port 25, you could connect to port 1, type the name of the service you wanted, and the server would either connect you or tell you no. (Sources: connected.app)\n\nThe host then sends a name of the service required, followed by a pair of carriage return and line feed characters (CRLF). The server replies with a ‘+’ or ‘-’ character and an optional message, followed by CRLF. In case of a positive reply (‘+’), the protocol or service requested is started, otherwise the connection is closed.\n\n\n\nEnabling TCPMUX on a server enables an attacker to easily find out the services running on the host, either by using the “HELP” command or by requesting a large number of services.\nThis has the same effect as port scannning the host for available services iteratively. Because TCPMUX allows someone to use any service only by accessing port number 1, the protocol makes it difficult to apply traditional port-based firewall rules that block access from certain or all hosts to specific services.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/protocols/TCP.html#tcpmux-tcp-port-service-multiplexer",
+    "href": "01-learning/protocols/TCP.html#tcpmux-tcp-port-service-multiplexer",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "Multiplexing service that may be accessed with a network protocol to contact any one of a number of available TCP services of a host on a single, well-known port number.\n\n\nA host may connect to a server that supports the TCPMUX protocol on TCP port 1.\n\nPort 1 is the first assigned port in the entire Internet port registry. While port 0 is reserved as a wildcard, a placeholder the OS uses when you say “give me any available port,” port 1 is the first door that was deliberately given a name and a purpose. It runs TCPMUX, the TCP Port Service Multiplexer, a protocol that lets a client connect to a single port and ask for any service by name. The idea was simple: instead of memorising that FTP lives on port 21 and SMTP lives on port 25, you could connect to port 1, type the name of the service you wanted, and the server would either connect you or tell you no. (Sources: connected.app)\n\nThe host then sends a name of the service required, followed by a pair of carriage return and line feed characters (CRLF). The server replies with a ‘+’ or ‘-’ character and an optional message, followed by CRLF. In case of a positive reply (‘+’), the protocol or service requested is started, otherwise the connection is closed.\n\n\n\nEnabling TCPMUX on a server enables an attacker to easily find out the services running on the host, either by using the “HELP” command or by requesting a large number of services.\nThis has the same effect as port scannning the host for available services iteratively. Because TCPMUX allows someone to use any service only by accessing port number 1, the protocol makes it difficult to apply traditional port-based firewall rules that block access from certain or all hosts to specific services.\n(Sources: Wikipedia)"
   },
   {
     "objectID": "01-learning/protocols/STP.html",
@@ -284,7 +319,7 @@
     "href": "01-learning/protocols/pkt-TCP.html#ambiguous-ack-following-karns-definition",
     "title": "Level: Warning",
     "section": "Ambiguous ACK following Karn’s definition",
-    "text": "Ambiguous ACK following Karn’s definition\nKarn’s algorithm addresses the problem of getting accurate estimates of the round-trip time for messages when using the Transmission Control Protocol (TCP) in computer networking\nAccurate round trip estimates in TCP can be difficult to calculate because of an ambiguity created by retransmitted segments.\nThe round trip time is estimated as the difference between the time that a segment was sent and the time that its acknowledgement was returned to the sender, but when packets are re-transmitted there is an ambiguity: the ACK may be a response to the first transmittion of the segment or to a subsequent re-transmission.\nSo Karn’s algorithm ignores retransmitted segments when updating the round-trip time estimate.\n(Sources: Wikipedia)\n\nTCP DUP ACK after TCP Spurious Retransmission\nWireshark classifies a retransmission as Spurious when the original segment was eventually ACK’d but the sender retransmitted anyway\n\nCommon causes:\n\nLoss of the ACK on the reverse path – the sender legitimately believes its segment was lost and retransmits, only for the target ACK to arrive moments later.\nReceiver-side delay in delivering the segment to the application – the receiver still ACK’d the bytes promptly, but if the application is stalled the next ACK may be delayed. The sender, missing the ACK, retransmits.\nAlso appear in Microsoft-documented Windows 10 / Server stacks where duplicate-ACK fast retransmit logic can fire incorrectly. The same root cause appears on Linux when the SACK timer expires or when the sender’s congestion window is collapsed unnecessarily.\n\n(Sources: Industrial Monitor Direct)"
+    "text": "Ambiguous ACK following Karn’s definition\nKarn’s algorithm addresses the problem of getting accurate estimates of the round-trip time for messages when using the Transmission Control Protocol (TCP) in computer networking\nAccurate round trip estimates in TCP can be difficult to calculate because of an ambiguity created by retransmitted segments.\nThe round trip time is estimated as the difference between the time that a segment was sent and the time that its acknowledgement was returned to the sender, but when packets are re-transmitted there is an ambiguity: the ACK may be a response to the first transmittion of the segment or to a subsequent re-transmission.\nSo Karn’s algorithm ignores retransmitted segments when updating the round-trip time estimate.\n(Sources: Wikipedia)\n\nTCP DUP ACK after TCP Spurious Retransmission\nWireshark classifies a retransmission as Spurious when the original segment was eventually ACK’d but the sender retransmitted anyway\n\nCommon causes:\n\nLoss of the ACK on the reverse path – the sender legitimately believes its segment was lost and retransmits, only for the target ACK to arrive moments later.\nReceiver-side delay in delivering the segment to the application – the receiver still ACK’d the bytes promptly, but if the application is stalled the next ACK may be delayed. The sender, missing the ACK, retransmits.\nAlso appear in Microsoft-documented Windows 10 / Server stacks where duplicate-ACK fast retransmit logic can fire incorrectly. The same root cause appears on Linux when the SACK timer expires or when the sender’s congestion window is collapsed unnecessarily.\n\n(Sources: Industrial Monitor Direct)\n\n\n\nSYN scan of filtered port\n\nScenario:\nThe initial SYN is sent first, but Nmap sees no reply. The response could simply be slow. From previous responses (or timing defaults), Nmap knows how long to wait and eventually gives up on receiving one. A non-responsive port is usually filtered (blocked by a firewall device, or perhaps the host is down), but this one test is not conclusive; perhaps the port is open but the probe or response were simply dropped (networks can be flaky).\nSo Nmap tries again by resending the SYN probe. After yet another timeout period, Nmap gives up and marks the port filtered. In this case, only one retransmission was attempted. As described in “Scan Code Algorithms,” Nmap keeps careful packet loss statistics and will attempt more retransmissions when scanning less reliable networks.\n\nAdaptive Retransmission\nNmap tries to be smarter by keeping careful packet loss statistics for each scan against a target. If no packet loss id detected, Nmap may retransmit only one when it fails to receive a probe response. When massive packet loss is evident, Nmap may retransmit ten or more times. This allows Nmap to scan hosts on fast, reliable networks quickly, while preserving accuracy (at the expense of some speed) when scanning problematic networks or machines. Even Nmap’s patience isn’t unlimited though: at a certain point (ten retransmissions), Nmap will print a warning and give up on further retransmissions. This prevents malicious hosts from slowing Nmap down too much with intentional packet drops, slow responses, and similar shenanigans. That technique is known as tarpitting and is commonly used against spammers. (Sources: nmap.org)"
   },
   {
     "objectID": "01-learning/protocols/pkt-TCP.html#the-syn-packet-does-not-contain-a-sack-perm-option",
@@ -292,6 +327,13 @@
     "title": "Level: Warning",
     "section": "The SYN packet does not contain a SACK PERM option",
     "text": "The SYN packet does not contain a SACK PERM option\n\nSACK-permitted option (SACK-PERM)\nSACK is an acronym for Selective ACKnowledgement.\nThis SACK-permitted and SACK option alters the acknowledgement behaviour of TCP. - The SACK-permitted option is offered to the remote end during TCP setup as an option to an opening SYN packet. - The SACK option permits selective acknowledgement of permitted data.\nThe default TCP acknowledgement behaviour is to acknowledge the highest sequence number of in-order bytes. This default behaviour is prone to cause unnecessary retransmission of data, which can exacerbate a congestion condition that may have been the cause of the original packet loss.\nThe SACK option allows the receiver to modify the acknowledgement field to describe noncontinuous blocks of received data, so that the sender can retransmit only what is missing at the receivers end.\n(Sources: Check Point)"
+  },
+  {
+    "objectID": "01-learning/protocols/pkt-TCP.html#tcp-port-numbers-reused",
+    "href": "01-learning/protocols/pkt-TCP.html#tcp-port-numbers-reused",
+    "title": "Level: Warning",
+    "section": "TCP Port numbers reused",
+    "text": "TCP Port numbers reused"
   },
   {
     "objectID": "01-learning/protocols/SSDP.html",
@@ -308,151 +350,165 @@
     "text": "SSDP is a text-based protocol based on HTTPU, which uses UDP as the underlying transport protocol.\n\nServices are announced by the hosting system with multicast addressing to a specifically designated IP multicast address at UDP port number 1900.\n\n\n\nSSDP uses the HTTP method NOTIFY to announce the establishment or withdrawal of services (presence) information to the multicast group.\nA client that wishes to discover available services on a network uses method M-SEARCH Responses to such search requests are sent via unicast addressing to the originating address and port number of the multicast request.\n(Sources: Wikipedia)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html",
-    "href": "01-learning/protocols/TCP.html",
+    "objectID": "01-learning/protocols/TCP-port.html",
+    "href": "01-learning/protocols/TCP-port.html",
     "title": "Verbose Potato",
     "section": "",
     "text": "The complete Modbus TCP/IP Application Data Unit is embedded into the data field of a standard TCP frame and sent via TCP to well-known system port 502, which is specifically reserved for Modbus applications.\nModbus TCP/IP clients and servers listen and receive Modbus message over Ethernet via port 502.\n(Sources: Introduction to Modbus TCP/IP)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-502",
-    "href": "01-learning/protocols/TCP.html#tcp-port-502",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-502",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-502",
     "title": "Verbose Potato",
     "section": "",
     "text": "The complete Modbus TCP/IP Application Data Unit is embedded into the data field of a standard TCP frame and sent via TCP to well-known system port 502, which is specifically reserved for Modbus applications.\nModbus TCP/IP clients and servers listen and receive Modbus message over Ethernet via port 502.\n(Sources: Introduction to Modbus TCP/IP)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-139",
-    "href": "01-learning/protocols/TCP.html#tcp-port-139",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-139",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-139",
     "title": "Verbose Potato",
     "section": "TCP Port 139",
     "text": "TCP Port 139\nThe original SMB port, running as an application-layer protocol over NetBIOS on local Windows networks. Windows 2000 introduced port 445 as a replacement, and most modern environments have phased out port 139 in favour of it.\nIf port 139 is open anywhere on your network, you’re carrying legacy attack surface you probably don’t need. NetBIOS-based traffic has no signing or encryption backstop of its own, which is exactly what let EternalBlue-class exploits spread unchecked in attacks like WannaCry.\nPort 445 is more defensible, but only if SMB signing is enabled; otherwise, it’s exposed to the same relay and privilege-escalation techniques behind CVE-2025-33703.\n(Sources: Netwrix)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-3389",
-    "href": "01-learning/protocols/TCP.html#tcp-port-3389",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-3389",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-3389",
     "title": "Verbose Potato",
     "section": "TCP Port 3389",
     "text": "TCP Port 3389\n\nRDP (Remote Desktop Protocol)\nA proprietary protocol developed by MS which provides a user with a graphical interface to connect to another computer over a network connection - By default, the server listens on TCP port 3389 and UDP port 3389.\n(Sources: Wikipedia)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-135",
-    "href": "01-learning/protocols/TCP.html#tcp-port-135",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-135",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-135",
     "title": "Verbose Potato",
     "section": "TCP Port 135",
     "text": "TCP Port 135\nThe RCP endpoint mapper for Windows hosts. It helps clients find the right remote procedure call (RPC) service before a later connection is made, so it is a coordination point rather than the payload channel itself. That makes it part of the trust path for remote management and remote execution workflows.\n\nRPC (Remote Procedure Call)\n(In distributed computing) an action in which a computer causes a procedure (subroutine) to execute in a different address space of the current process (commonly on another computer on a shared computer network), which is written as if it were a normal (local) procedure call, without the programmer explicitly writing the details for the remote interaction.\n\n\nSecurity\nBecause it brokers service discovery for RPC, port 135 should be treated as an entry point with security significance even when another por such as 445 is already blocked. If it remains reachable where it is not needed, it can still help an attacker enumerate services, map the host, or reach follow-on management functions.\n(Sources: nhimg.org)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-5357",
-    "href": "01-learning/protocols/TCP.html#tcp-port-5357",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-5357",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-5357",
     "title": "Verbose Potato",
     "section": "TCP Port 5357",
     "text": "TCP Port 5357\nWSDAPI (Web Services on Devices API) uses TCP port 5357 for HTTP traffic and TCP port 5358 for HTTPS traffic by default. These ports are reserved for lower privilege processes through a URL reservation in HTTP.sys, and are also reserved with IANA. (Sources: Microsoft Learn)\n\nUsed for:\n\nWindows network device discovery over WSD – finding and using WSD printers, scanners, and other devices via the Web Services on devices API\nLetting a PC advertise itself to other devices on the LAN.\nPort 5357 is opened on Windows (Vista, 7, 8, 10, and 11) by WSDAPI.\n\n\n\nCommon Risks\n\nInformation disclosure / fingerprinting: WSD device metadata leaks hostnames, OS and device model, and the presence of WSD printers/scanners.\n\nAn open 5357 is also a reliable “this is a Windows host with Network Discovery on” signal during recon – low severity on its own, but useful for profiling.\n\nA historic WSDAPI RCE: On Windows Vista and Server 2008, a crafted WSD packet could trigger remote code execution.\n\nCVE-2009-2512 (MS09-063) – The Web Service on Devices API Memory Corruption Vulnerability.\n\nWSDAPI does not correctly validate the headers of a received WSD message, so a specially crafted packet to TCP 5357/5358 could allow remote code execution with full control of the system.\nOnly attackers on the local subnet can exploit it\n\n\n\n(Sources: PentestPad)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-4840",
-    "href": "01-learning/protocols/TCP.html#tcp-port-4840",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-4840",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-4840",
     "title": "Verbose Potato",
     "section": "TCP Port 4840",
     "text": "TCP Port 4840\nDefault port for OPC UA (Open Platform Communications Unified Architecture), the modern, vendor-neutral protocol that has become interoperability backbone of Industry 4.0 and the Industrial Internet of Things (IIoT).\n\nOPC UA (Open Platform Communications Unified Architecture)\n\nOPC UA is the successor to the old Windows-and-DCOM-bound OPC Classic, and it is how PLCs, SCADA system, MES (Manufacturing Execution System), and historians from different vendors exchange process data on a plant floor.\nExists specifically so that SCADA/HMI, a MES, a data historian, or a cloud/IIoT gateway can pull live data out of PLCs and controllers and push commands back – across vendors and across the IT/OT boundary.\n\n\n\nCommon Risks\n\nSecurityPolicy=None + Anonymous access: The dominant risk.\n\nOPC UA’s authentication, signing, and encryption are optional SecurityPolicies, and in the field they are very frequently left off.\n\nFull address-space exposure: Once connected, an attacker can browse the entire node tree, enumerating every variable, object, and method the server exposes – effectively a live map of the process and its tags.\n\n(Sources: PentestPad)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-102",
-    "href": "01-learning/protocols/TCP.html#tcp-port-102",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-102",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-102",
     "title": "Verbose Potato",
     "section": "TCP Port 102",
     "text": "TCP Port 102\nLets industrial control systems (ICS) communicate over the Internet using the ISO Transport Service over TCP/IP protocol. This allows applications access to the benefits of both the ISO Transport protocol and the TCP/IP protocol.\n\nBackground\nMany industrial control systems use the ISO Transport protocol when communicating with each other because of its package-oriented tranfer of data. - This type of data transfer is preferable over TCP/IP and its streaming transfer of data. - However, the ISO Transport protocol lacks the ability to route data over the Internet, hence need to combine the two protocols.\nThe ISO Transport Service over TCP/IP protocol allows systems to use both the ISO Transport protocol and the TCP/IP protocol. It implements this by transferring data over port 102 between a client and a server.\n\n\nUsed For\nTransfer data between industrial control systems, such as those available from Siemens. This allows you to transfer data using packages and route it over the Internet.\n(Sources: CBT Nuggets)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-5900",
-    "href": "01-learning/protocols/TCP.html#tcp-port-5900",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-5900",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-5900",
     "title": "Verbose Potato",
     "section": "TCP Port 5900",
     "text": "TCP Port 5900\n\nVCN (Virtual Network Computing) Protocol\nA cross-platform remote access protocol.\n(Sources: Hosting B2B)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-995",
-    "href": "01-learning/protocols/TCP.html#tcp-port-995",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-995",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-995",
     "title": "Verbose Potato",
     "section": "TCP Port 995",
     "text": "TCP Port 995\nThe default port for POP3 over SSL/TLS (POP3S)\nMajor providers use it: Gmail, Outlook/Microsoft 365, and Yahoo Mail\nAttackers commonly target this port for credential brute-force against POP3S login when the service is exposed to the internet.\n(Sources: Internet-Security.com)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-21",
-    "href": "01-learning/protocols/TCP.html#tcp-port-21",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-21",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-21",
     "title": "Verbose Potato",
     "section": "TCP Port 21:",
     "text": "TCP Port 21:\n\nFTP (File Transfer Protocol)\nAn old protocol and its control channel is frequently associated with legacy file movement, administrative workflows, and unmanaged internet exposure.\nEven when the service is intended for a narrow business purpose, an open listenre can reveal operational detail and expand the reachable attack surface.\n(Sources: nhimg.org)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-3306",
-    "href": "01-learning/protocols/TCP.html#tcp-port-3306",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-3306",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-3306",
     "title": "Verbose Potato",
     "section": "TCP Port 3306",
     "text": "TCP Port 3306\n\nMySQL database connection\n(Sources: nhimg.org)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-25",
-    "href": "01-learning/protocols/TCP.html#tcp-port-25",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-25",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-25",
     "title": "Verbose Potato",
     "section": "TCP Port 25",
     "text": "TCP Port 25\n\nSMTP\nThe standard network port for server-to-server email transfer.\n\nAttackers abuse it for spam, phishing delivery, and mail relay abuse when controls are weak.\n\n(Sources: nhimg.org)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-111",
-    "href": "01-learning/protocols/TCP.html#tcp-port-111",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-111",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-111",
     "title": "Verbose Potato",
     "section": "TCP Port 111",
     "text": "TCP Port 111\nDedicated to the Remote Procedure Call (RPC) portmapper service, which allows RPC clients to discover what ports RPC services are available.\nThe RPC portmapper service allows RPC services on UNIX-like systems to register at which ports their services are available so that RPC clients can call them.\n(Sources: CBT Nuggets)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-554",
-    "href": "01-learning/protocols/TCP.html#tcp-port-554",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-554",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-554",
     "title": "Verbose Potato",
     "section": "TCP Port 554",
     "text": "TCP Port 554\n\nRTSP (Real-Time Streaming Protocol)\nUsed for controlling live video and audio streams from IP cameras, NVRs (Network Video Recorder), DVRs (Digital Video Recorder), and media servers\nIn the real world, an open port 554 almost always means one thing: an IP camera, NVR/DVR, or media server exposing a live video feed. That’s why it’s one of the first ports worth chasing on any host – if the stream isn’t locked down, anyone who can reacy 554 can watch it.\n(Sources: PentestPad)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-993",
-    "href": "01-learning/protocols/TCP.html#tcp-port-993",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-993",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-993",
     "title": "Verbose Potato",
     "section": "TCP Port 993",
     "text": "TCP Port 993\n\nIMAPS (IMAP over SSL)\nThe same Internet Message Access Protocol that runs in cleartext on port 143, but wrapped in TLS from the very first byte.\nAn open port 993 is rarely about breaking the encryption; it is about what the encryption doesn’t cover – the credentials in front of the tunnel and the mailbox behind it.\nIMAPS is how most mail clients are meant to read mail.\n(Sources: PentestPad)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-8080",
-    "href": "01-learning/protocols/TCP.html#tcp-port-8080",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-8080",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-8080",
     "title": "Verbose Potato",
     "section": "TCP Port 8080",
     "text": "TCP Port 8080\n\nAn alternate HTTP listener\nA commonly used alternative HTTP port for web applications, proxies and administration interfaces. Because it often hosts non-production or management services, it is frequently exposed with weak authentication or outdated software.\n\n\nSecurity Risks\nA management interface on 8080 can reveal version banners, default login flows, dianostic endpoints or administrative functions that attackers can enumerate and abuse.\n(Sources: nhimg.org)"
   },
   {
-    "objectID": "01-learning/protocols/TCP.html#tcp-port-1723",
-    "href": "01-learning/protocols/TCP.html#tcp-port-1723",
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-1723",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-1723",
     "title": "Verbose Potato",
     "section": "TCP Port 1723",
     "text": "TCP Port 1723\n\nPPTP (Point-to-Point Tunneling Protocol)\nThe control channel for PPTP VPNs, a legacy Microsoft VPN with cryptographically broken authentication (data rides GRE, Generic Routing Encapsulation)\n(Sources: PentestPad)"
   },
   {
-    "objectID": "01-learning/tools/macof.html",
-    "href": "01-learning/tools/macof.html",
-    "title": "MAC Overflow",
-    "section": "",
-    "text": "floods the local network with random MAC addresses–causing some switches to fail open in repeating mode, facilitating sniffing\n\n\n\n-i *interface: Specify the interface to send on.\n-s *src* / -d *dst*: Specify source/destination IP address.\n-e *tha*: Specify target hardware address.\n-x *sport*: Specify TCP source port.\n-y *dport*: Specify TCP destination port.\n-n *times*: Specify the number of packets to send.\n\nValues for any options left unspecified will be generated randomly.\n(Sources: Ubuntu Manpage)\nOne of the standard tools used to run MAC flooding attack (the local network with random MAC addresses, causing some switchees to fail open in repeating mode, facilitate sniffing) - Network sniffing: an adversary places an interface into a position to passibely collect credentials and other data crossing the wire\n\n\n\n\nOverwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.\nThe attack exhausts a finite content addressable memory (CAM) table, usually with the macof tool, until the switch fails open.\nMAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.\n\nA MAC flooding attack deliberately exhausts a switch’s MAC address table by sending frames with numerous spoofed source MAC addresses. Once the table is full, the switch may be unable to learn legitimate MAC addresses. Frames destined for MAC addresses that are not in the table are then treated as unknown unicast traffic and flooded to all forwarding ports in the relevant VLAN.\n(Sources: Secure W2)"
+    "objectID": "01-learning/protocols/TCP-port.html#span-port-switched-port-analyser-port",
+    "href": "01-learning/protocols/TCP-port.html#span-port-switched-port-analyser-port",
+    "title": "Verbose Potato",
+    "section": "SPAN port (Switched Port Analyser port)",
+    "text": "SPAN port (Switched Port Analyser port)\nA network switch port configured to receive mirrored traffic from one or more switch ports, interfaces, or VLANs for monitoring, packet analysis, and troubleshooting.\nSPAN ports allow monitoring tools to observe live traffic without requiring inline deployment or direct interference with production forwarding paths.\nSPAN ports are commonly used to feed packet analysers, IDS platforms, network-detection systems, packet brokers, and forensic-monitoring tools.\nSPAN ports are especially useful for inspecting internal east-west traffic that may not be visible through perimeter monitoring alone.\n\nHow SPAN ports work\nA switch duplicates selected packets internally and forwards the mirrored traffic to a designated monitoring port connected to analysis tools."
   },
   {
-    "objectID": "01-learning/tools/macof.html#options",
-    "href": "01-learning/tools/macof.html#options",
-    "title": "MAC Overflow",
+    "objectID": "01-learning/protocols/UDP.html",
+    "href": "01-learning/protocols/UDP.html",
+    "title": "User Datagram Protocol",
     "section": "",
-    "text": "-i *interface: Specify the interface to send on.\n-s *src* / -d *dst*: Specify source/destination IP address.\n-e *tha*: Specify target hardware address.\n-x *sport*: Specify TCP source port.\n-y *dport*: Specify TCP destination port.\n-n *times*: Specify the number of packets to send.\n\nValues for any options left unspecified will be generated randomly.\n(Sources: Ubuntu Manpage)\nOne of the standard tools used to run MAC flooding attack (the local network with random MAC addresses, causing some switchees to fail open in repeating mode, facilitate sniffing) - Network sniffing: an adversary places an interface into a position to passibely collect credentials and other data crossing the wire"
+    "text": "User Datagram Protocol\nOne of the core communication protocols of the Internet protocol suite used to send messages (transported as datagrams in packets) to other hosts on an Internet Protocol (IP) network.\nWithin an IP network, UDP does not require prior communication to set up communication channels or data paths.\nUDP is a connectionless protocol, meaning that messages are sent without performing a handshake or otherwise establishing a shared connection, and each host is not expected to keep track of what it has sent.\nUDP provides checksums for data integrity, and port numbers for addressing different functions at the source and destination of the datagram.\nIt does not guarantee of successful delivery, indicate the original ordering, or detect duplication, thus exposing the user’s program to any unreliability of the underlying network.\n(Sources: Wikipedia)\n\nUDP port 4000\nThe Internet Assigned Numbers Authority (IANA) registers port 4000 for terabase. (Sources: AuditMyPC)\n\n\nUDP port 1947\nIn practice, port 1947 belongs to Sentinel HASP(Hardware Against Software Piracy), a hardware-based software licensing system used by thousand of commercial applications worldwide.\nCommon on corporate networks, engineering workstations, and any environment where expensive specialised software is licensed per-seat.\n\nWhat Actually Runs Here\nA vendor ships their software with a USB dongle (the hardware key). When the software starts, it contacts the HASP License Manager running on your machine – or on a license server across the network – to verify the dongle is present and the license is valid. Without that confirmation, the software refuses to run. Port 1947 is the address of that conversation.\nThe protocol uses both TCP and UDP: - UDP 1947: Broadcast discovery (“Is there a license server out there?”) - TCP 1947: Once a server is found, all actual license communication moves here. (Sources: Connected Systems)"
   },
   {
-    "objectID": "01-learning/tools/macof.html#mac-flooding-attack",
-    "href": "01-learning/tools/macof.html#mac-flooding-attack",
-    "title": "MAC Overflow",
+    "objectID": "01-learning/tools/nmap.html",
+    "href": "01-learning/tools/nmap.html",
+    "title": "Verbose Potato",
     "section": "",
-    "text": "Overwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.\nThe attack exhausts a finite content addressable memory (CAM) table, usually with the macof tool, until the switch fails open.\nMAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.\n\nA MAC flooding attack deliberately exhausts a switch’s MAC address table by sending frames with numerous spoofed source MAC addresses. Once the table is full, the switch may be unable to learn legitimate MAC addresses. Frames destined for MAC addresses that are not in the table are then treated as unknown unicast traffic and flooded to all forwarding ports in the relevant VLAN.\n(Sources: Secure W2)"
+    "text": "A legacy flag replaced by -sn (“No port scan”)\nThis option tells Nmap not to do a port scan after host discovery, and only print out the available hosts that responded to the host discovery probes.\nOften known as a “ping scan” This is by default one setp more intrusive than the List Scan (-sL), and can often be used for the same purposes.\nIt allows light reconnaissance of a target network without attracting much attention. Knowing how many hosts are up is more valuable to attackers than the list provided by list scan of every single IP and host name.\n\n\nThe default host discovery done with -sn consists of an (1) ICMP echo request, (2) TCP SYN to port 443, (3) TCP ACK to port 80, and an (4) ICMP timestamp request by default.\nWhen executed by an unprivileged user, only SYN packets are sent (using a connect call) to ports 80 and 443 on the target. When a privileged user tries to scan targets on a local ethernet network, ARP requests are used unless --send-ip was specified."
+  },
+  {
+    "objectID": "01-learning/tools/nmap.html#sp",
+    "href": "01-learning/tools/nmap.html#sp",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "A legacy flag replaced by -sn (“No port scan”)\nThis option tells Nmap not to do a port scan after host discovery, and only print out the available hosts that responded to the host discovery probes.\nOften known as a “ping scan” This is by default one setp more intrusive than the List Scan (-sL), and can often be used for the same purposes.\nIt allows light reconnaissance of a target network without attracting much attention. Knowing how many hosts are up is more valuable to attackers than the list provided by list scan of every single IP and host name.\n\n\nThe default host discovery done with -sn consists of an (1) ICMP echo request, (2) TCP SYN to port 443, (3) TCP ACK to port 80, and an (4) ICMP timestamp request by default.\nWhen executed by an unprivileged user, only SYN packets are sent (using a connect call) to ports 80 and 443 on the target. When a privileged user tries to scan targets on a local ethernet network, ARP requests are used unless --send-ip was specified."
+  },
+  {
+    "objectID": "01-learning/tools/nmap.html#ss-tcp-syn-stealth-scan",
+    "href": "01-learning/tools/nmap.html#ss-tcp-syn-stealth-scan",
+    "title": "Verbose Potato",
+    "section": "-sS TCP SYN (Stealth) Scan",
+    "text": "-sS TCP SYN (Stealth) Scan\nThe default and most popular scan option: it can be performed quickly, scanning thousands of ports per second on a fast network not hampered by intrusive firewalls.\nSYN scan is relatively unobtrusive and stealthy, since it never completes TCP connections.\n(Sources: nmap.org)"
   },
   {
     "objectID": "01-learning/tools/tcpkill.html",

@@ -38,6 +38,24 @@ Wireshark classifies a retransmission as Spurious when the original segment was 
 
 (Sources: Industrial Monitor Direct)
 
+### SYN scan of filtered port
+
+#### Scenario:
+The initial SYN is sent first, but Nmap sees no reply.
+The response could simply be slow. From previous responses (or timing defaults), Nmap knows how long to wait and eventually gives up on receiving one.
+A non-responsive port is usually filtered (blocked by a firewall device, or perhaps the host is down), but this one test is not conclusive; perhaps the port is open but the probe or response were simply dropped (networks can be flaky).
+
+So Nmap tries again by resending the SYN probe. After yet another timeout period, Nmap gives up and marks the port `filtered`.
+In this case, only one **retransmission** was attempted.
+As described in *"Scan Code Algorithms,"* Nmap keeps careful packet loss statistics and will attempt more **retransmissions** when scanning less reliable networks. 
+
+> ##### Adaptive Retransmission
+> Nmap tries to be smarter by keeping careful packet loss statistics for each scan against a target.
+> If no packet loss id detected, Nmap may retransmit only one when it fails to receive a probe response.
+> When massive packet loss is evident, Nmap may retransmit ten or more times. This allows Nmap to scan hosts on fast, reliable networks quickly, while preserving accuracy (at the expense of some speed) when scanning problematic networks or machines.
+> Even Nmap's patience isn't unlimited though: at a certain point (ten retransmissions), Nmap will print a warning and give up on further retransmissions. This prevents malicious hosts from slowing Nmap down too much with intentional packet drops, slow responses, and similar shenanigans. That technique is known as *tarpitting* and is commonly used against spammers.
+(Sources: nmap.org)
+
 
 ## The SYN packet does not contain a SACK PERM option
 
@@ -55,3 +73,8 @@ This default behaviour is prone to cause unnecessary retransmission of data, whi
 The SACK option allows the receiver to modify the acknowledgement field to describe noncontinuous blocks of received data, so that the sender can retransmit only what is missing at the receivers end.
 
 (Sources: Check Point)
+
+
+## TCP Port numbers reused
+
+###
