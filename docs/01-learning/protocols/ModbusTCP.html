@@ -151,11 +151,16 @@ ul.task-list li input[type="checkbox"] {
 <h4 class="anchored" data-anchor-id="polling-through-a-modbus-gateway">Polling through a Modbus Gateway</h4>
 <p>While a client can poll multiple gateways simultaneously, the devices behind a single gateway must still be polled sequentially. Because the gateway must translate the Ethernet message back into a serial broadcast, the RS-485 daisy chain still uses half-duplex (one-at-a-time) communication. If a client sends multiple requests to different Unit IDs on the same gateway too quickly, the gateway will buffer those requests and send them out one by one.</p>
 <p>(Sources: Real Time Automation)</p>
+</section>
+</section>
+</section>
+</section>
+<section id="modbus-security-protocol" class="level1">
+<h1>Modbus Security protocol</h1>
+<p>The new protocol provides robust protection through the blending of Transport Layer Security (TLS) with the traditinal Modbus protocol. TLS will encapsulate Modbus packets to provide both authentication and message-integrity protection.</p>
+<p>The protocol also supports the transmission of role-based access control information using an X.509v3 extension to authorise the request of the Client. Modbus Security will use a new port; traditional Modbus uses port 502. The new Modbus Security protocol will utilise <strong>port 802</strong>.</p>
 
 
-</section>
-</section>
-</section>
 </section>
 
 </main> <!-- /main -->

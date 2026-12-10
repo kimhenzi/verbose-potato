@@ -102,7 +102,7 @@
     "href": "01-learning/tools/macof.html#mac-flooding-attack",
     "title": "MAC Overflow",
     "section": "MAC Flooding Attack",
-    "text": "MAC Flooding Attack\n\nOverwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.\nThe attack exhausts a finite content addressable memory (CAM) table, usually with the macof tool, until the switch fails open.\nMAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.\n\nA MAC flooding attack deliberately exhausts a switch’s MAC address table by sending frames with numerous spoofed source MAC addresses. Once the table is full, the switch may be unable to learn legitimate MAC addresses. Frames destined for MAC addresses that are not in the table are then treated as unknown unicast traffic and flooded to all forwarding ports in the relevant VLAN.\n(Sources: Secure W2)"
+    "text": "MAC Flooding Attack\n\nOverwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.\n\nOnce the table is full, the switch can no longer learn legitimate mappings and enters fail-open mode, broadcasting unknown-destination traffic out all ports, which lets the attacker capture traffic meant for other hosts. The attacker, connected to any port, then sniffs traffic, influding credentials and session data, that they would normally never see on a switched network. (Sources: trainingcamp.com)\n\nThe attack exhausts a finite content addressable memory (CAM) table, usually with the macof tool, until the switch fails-open.\nMAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.\n\nA MAC flooding attack deliberately exhausts a switch’s MAC address table by sending frames with numerous spoofed source MAC addresses. Once the table is full, the switch may be unable to learn legitimate MAC addresses. Frames destined for MAC addresses that are not in the table are then treated as unknown unicast traffic and flooded to all forwarding ports in the relevant VLAN.\n(Sources: Secure W2)"
   },
   {
     "objectID": "01-learning/tools/macof.html#output-from-the-macof-program",
@@ -140,167 +140,6 @@
     "text": "The bridge on the network that serves as a central point in the spanning tree\n\n\n\nThe port on each device that provides the most efficient path to the device\n(Sources: Cisco Systems)"
   },
   {
-    "objectID": "01-learning/protocols/PNIO.html",
-    "href": "01-learning/protocols/PNIO.html",
-    "title": "PROFINET IO (PN-IO)",
-    "section": "",
-    "text": "A fieldbus protocol for decentralised Input/Output. (Sources: Wireshark Wiki)\nUsed for communication in industrial control systems between PLCs and field devices (sensors, actuators, drives). (Sources: Medium @nahit.sogutlu)\nWorks on top of Ethernet and has 4 communication channels:\n\nTCP/IP for non-time-critical tasks such as configuration\nPROFINET Real-Time (RT) for time-critical data exchange\nPROFINET Isochronous Real-Time (IRT): a step beyond RT adds syncrhonisation and minimised network jitter\nTime Sensitive Networking (TSN)"
-  },
-  {
-    "objectID": "01-learning/protocols/PNIO.html#fieldbus-protocol",
-    "href": "01-learning/protocols/PNIO.html#fieldbus-protocol",
-    "title": "PROFINET IO (PN-IO)",
-    "section": "fieldbus protocol",
-    "text": "fieldbus protocol\nA digital, serial, multi-drop, two-way data bus or communication path or link between low-level industrial field equipment such as sensors, transducers, actuators, local controllers, and even control room devices.\n\nMulti-Drop Bus (MDB) – what is different from general buses? A computer bus able to connect three or more devices. A process of arbitration determines which device sends information at any point. The other devices listen for the data they are intended to receive.\nMultidrop buses have the advantage of simplicity and extensibility, but their differing electrical characteristics make them relatively unsuitable for high frequency or high bandwidth applications. (Sources: Wikipedia - Multidrop bus)\nTransducer Capabilities: provide the ability for computing devices to interact directly with physical entities of interest. The two types: sensing and actuating (Sources: NIST GLOSSARY)\n\n\nWhy need fieldbus?\nUse of fieldbus technologies eliminates the need for point-to-point wiring between the controller and each device. A protocol is used to define messages over the fieldbus network, and each message identifies a particular sensor on the network. (Sources: NIST GLOSSARY)"
-  },
-  {
-    "objectID": "01-learning/protocols/PNIO.html#decentralised-io-vs-centralised-control-systems",
-    "href": "01-learning/protocols/PNIO.html#decentralised-io-vs-centralised-control-systems",
-    "title": "PROFINET IO (PN-IO)",
-    "section": "Decentralised I/O (vs Centralised Control Systems)",
-    "text": "Decentralised I/O (vs Centralised Control Systems)\nTraditional centralised systems route all I/O signals back to a main control cabinet housing PLCs or distributed control systems. - Advantage: Programming stays simple because all logic resides in one controller. - Challenges: - Extensive wiring runs increase installation costs: field devices transmit signals over long cable runs to the central controller). - Create potential failure points: signal quality degrades over long distances. Plus, the central controller becomes a single point of failure that can shut down entire production areas. - Usage: - Smaller facilities with I/O points clustered near the control room - Preferred when tight integration between different processes is required\n\nDecentralised I/O systems\nSmart I/O modules with built-in processing power connect directly to field devices and make local decisions. These modules communicate with higher-level controllers through industrial networks like Ethernet/IP or Profinet. - Advantages: - Wiring costs drop dramatically - Response times improve - System reliability increases because failures in one area don’t affect others - Tradeoffs: - Higher upfront costs for intelligent I/O modules compared to simple remote I/O - Network management becomes more complex, requiring expertise in industrial communication protocols (Sources: Global Electronic Services)"
-  },
-  {
-    "objectID": "01-learning/protocols/pkt-SSDP.html",
-    "href": "01-learning/protocols/pkt-SSDP.html",
-    "title": "DIAL Service Discovery",
-    "section": "",
-    "text": "DIAL–for DIscovery And Launch– is a simple protocol that second-screen devices can use to discover and launch apps on first-screen devices. (Sources: DIAL) - Removes the pain of having to launch the required app on the first-screen before interacting with it from their second-screen. - Only requirement is that both first and second-screens are connected to the same home network. (Sources: NCSC)\n\n\n\nalt text\n\n\nA DIAL client that wishes to discover DIAL servers SHALL send an M-SEARCH request over UDP to the IPv4 multicast address 239.255.255.250 and UDP port 1900 including the Search Target header (ST)\nurn:dial-multiscreen-org:service:dial:1\n(Sources: Netflix, DIAL protocol specification Version 1.6.4)\n\n\nThe “M-” prefix indicates the request is a “mandatory” request within the HTTP Extension Framework.\n\n\nDefines the scope of extension.\n\n\n\nSeconds to delay response\n\n\n\nIdentify the specific type of device or service a client is searching for on a local network"
-  },
-  {
-    "objectID": "01-learning/protocols/pkt-SSDP.html#m-search-request",
-    "href": "01-learning/protocols/pkt-SSDP.html#m-search-request",
-    "title": "DIAL Service Discovery",
-    "section": "",
-    "text": "The “M-” prefix indicates the request is a “mandatory” request within the HTTP Extension Framework.\n\n\nDefines the scope of extension.\n\n\n\nSeconds to delay response\n\n\n\nIdentify the specific type of device or service a client is searching for on a local network"
-  },
-  {
-    "objectID": "01-learning/protocols/ModbusTCP.html",
-    "href": "01-learning/protocols/ModbusTCP.html",
-    "title": "Modbus/TCP (Modbus TCP/IP)",
-    "section": "",
-    "text": "Modbus messaging structure embedded inside a TCP/IP packet,\nAllows industrial devices like PLCs, I/O modules and Modbus gateways to communicate over Ethernet-based or intranet or internet networks\nDe facto automation standard\n\nPLC: a solid-state control system that has a user-programmable memory for storing instructions for the purpose of implementing specific functions such as I/O control, logic, timing, counting, three mode (PID) control, communication, arithmetic, and data and file processing (Sources: NIST GLOSSARY)\n\n\n\n\nClient (master) sends request to server (slave) devices to read or write data, and the server performs the action and responds back to the client.\n\n\nPhysical node addresses (server IDs) used in serial networks are replaced by a combination of an IP address and an optional Unit ID. - A client routes commands to specific devices by first targeting a unique IP address on the Ethernet network and then specifies a particular server through a Unit ID, once the data arrives. - Unit ID can serve two distinct purposes: ensuring a protocol compliance and routing to serial devices.\n\n\nWhen directly connecting Ethernet-native devices, the IP address already provides a unique, direct path between them, making the Unit ID redundant because there is only one device at each location. In practice, the Unit ID is typically set to 0 or 255 to ensure compliance with the Modbus TCP/IP specification. - Using these reserved values ensures the message is processed by the main controller’s application layer rather than being discarded or misinterpreted as an invalid sub-network address. - Most modern Ethernet-native servers are programmed to ignore the Unit ID entirely but setting it to 255 remains the industry-standard safe value for direct communication.\n\n\n\nUnit ID acts as a translator between a multi-device serial network and Modbus TCP/IP. - Gateway is assigned a single IP address that represents the entire serial chain. - To target a specific device, the client uses Unit IDs 1 to 247. - This allows each serial server to be individually represented and polled through the same Ethernet connection, using the Unit ID to uniquely identify the destination once the packet reaches the gateway.\n\n\n\n\nPolling: the process of repeatedly sampling the status of external devices by a client program (Sources: TechTarget)\nThis protocol allows for simultaneous communication by opening multiple TCP sockets at once, so a client can poll several different IP addresses at once rather than waiting for each device in a row But every server has a physical hardware limit on how many sockets it can maintain. (If a client attempts to open more sockets than the hardware supports, server will reject the connection.)\nBecause the protocol itself operates on a request-response basis, every command sent by the client must have a corresponding response from the server to confirm the transaction regardless of how many sockets are open.////////\n\n\nWhile a client can poll multiple gateways simultaneously, the devices behind a single gateway must still be polled sequentially. Because the gateway must translate the Ethernet message back into a serial broadcast, the RS-485 daisy chain still uses half-duplex (one-at-a-time) communication. If a client sends multiple requests to different Unit IDs on the same gateway too quickly, the gateway will buffer those requests and send them out one by one.\n(Sources: Real Time Automation)"
-  },
-  {
-    "objectID": "01-learning/protocols/ModbusTCP.html#modbus-tcpip-communication-model",
-    "href": "01-learning/protocols/ModbusTCP.html#modbus-tcpip-communication-model",
-    "title": "Modbus/TCP (Modbus TCP/IP)",
-    "section": "",
-    "text": "Client (master) sends request to server (slave) devices to read or write data, and the server performs the action and responds back to the client.\n\n\nPhysical node addresses (server IDs) used in serial networks are replaced by a combination of an IP address and an optional Unit ID. - A client routes commands to specific devices by first targeting a unique IP address on the Ethernet network and then specifies a particular server through a Unit ID, once the data arrives. - Unit ID can serve two distinct purposes: ensuring a protocol compliance and routing to serial devices.\n\n\nWhen directly connecting Ethernet-native devices, the IP address already provides a unique, direct path between them, making the Unit ID redundant because there is only one device at each location. In practice, the Unit ID is typically set to 0 or 255 to ensure compliance with the Modbus TCP/IP specification. - Using these reserved values ensures the message is processed by the main controller’s application layer rather than being discarded or misinterpreted as an invalid sub-network address. - Most modern Ethernet-native servers are programmed to ignore the Unit ID entirely but setting it to 255 remains the industry-standard safe value for direct communication.\n\n\n\nUnit ID acts as a translator between a multi-device serial network and Modbus TCP/IP. - Gateway is assigned a single IP address that represents the entire serial chain. - To target a specific device, the client uses Unit IDs 1 to 247. - This allows each serial server to be individually represented and polled through the same Ethernet connection, using the Unit ID to uniquely identify the destination once the packet reaches the gateway.\n\n\n\n\nPolling: the process of repeatedly sampling the status of external devices by a client program (Sources: TechTarget)\nThis protocol allows for simultaneous communication by opening multiple TCP sockets at once, so a client can poll several different IP addresses at once rather than waiting for each device in a row But every server has a physical hardware limit on how many sockets it can maintain. (If a client attempts to open more sockets than the hardware supports, server will reject the connection.)\nBecause the protocol itself operates on a request-response basis, every command sent by the client must have a corresponding response from the server to confirm the transaction regardless of how many sockets are open.////////\n\n\nWhile a client can poll multiple gateways simultaneously, the devices behind a single gateway must still be polled sequentially. Because the gateway must translate the Ethernet message back into a serial broadcast, the RS-485 daisy chain still uses half-duplex (one-at-a-time) communication. If a client sends multiple requests to different Unit IDs on the same gateway too quickly, the gateway will buffer those requests and send them out one by one.\n(Sources: Real Time Automation)"
-  },
-  {
-    "objectID": "01-learning/protocols/DTP.html",
-    "href": "01-learning/protocols/DTP.html",
-    "title": "Dynamic Trunking Protocol",
-    "section": "",
-    "text": "Dynamic Trunking Protocol\nA proprietary link layer protocol developed by Cisco Systems for the purpose of negotiating trunking on a link between two switches participating in a VLAN, and for negotiating the type of trunking encapsulation (802.1Q) to be used. (Sources: Wikipedia)"
-  },
-  {
-    "objectID": "01-learning/protocols/CDP.html",
-    "href": "01-learning/protocols/CDP.html",
-    "title": "CDP Cisco Discovery Protocol",
-    "section": "",
-    "text": "Used for collecting directly connected neighbour device information.\n\n\n(Sources: Cisco Learning Network)"
-  },
-  {
-    "objectID": "01-learning/protocols/CDP.html#how-cdp-works",
-    "href": "01-learning/protocols/CDP.html#how-cdp-works",
-    "title": "CDP Cisco Discovery Protocol",
-    "section": "",
-    "text": "(Sources: Cisco Learning Network)"
-  },
-  {
-    "objectID": "01-learning/attacks/TCP-RST-attack.html",
-    "href": "01-learning/attacks/TCP-RST-attack.html",
-    "title": "TCP reset attack",
-    "section": "",
-    "text": "(Also known as a forged TCP reset or spoofed TCP reset)\nA way to terminate a TCP connection by sending a forged TCP reset packet.\nThis tampering technique can be used by a firewall or abused by a malicious attacker to interrupt Internet connections.\nAs of 2025, the Great Firewall of China, Iranian Internet censors, and Indonesian TKPPSE Firewall system are known to use TCP reset attacks to interfere with and block connections as a major method to carry out Internet censorship.\n\n\n‘Computer A’ experiences a system crash during an active TCP connection. Consequently, the ‘Computer B’ on the other end of the connection, remains unaware of the crash and continues to transmit TCP packets. Upon rebooting, Computer A receives these residual packets from the disrupted connection. However, lacking the original context and unable to process them appropriately, Computer A typically issues a TCP reset signal to Computer B. This reset informs Computer B of the failure in the connection, prompting the user at Computer B to either attempt reestablishing the connection or take alternative actions as necessary.\n\n\nIt is possible for a third computer to monitor the TCP packets on the connection and then send a “forged” packet containing a TCP reset to one or both endpoints. The headers in the forged packet must indicate, falsely, that it came from an endpoint, not the forger. This information includes the endpoint IP addresses and port numbers. Every field in the IP and TCP headers must be set to a convincing forged value for the fake reset to trick the endpoint into closing the TCP connection. Properly formatted forged TCP resets can be a very effective way to disrupt any TCP connection that the forger can monitor.\n\n\n\nA prototype “Buster” software package was demonstrated in 1995 that would send forged resets to any TCP connection that used port numbers in a short list. Linux volunteers proposed doing something similar with Linux firewalls in 2000, an open source software, such as Snort used TCP resets to disrupt suspicious connections as early as 2003.\n(Sources: Wikipedia)"
-  },
-  {
-    "objectID": "01-learning/attacks/TCP-RST-attack.html#use-case",
-    "href": "01-learning/attacks/TCP-RST-attack.html#use-case",
-    "title": "TCP reset attack",
-    "section": "",
-    "text": "‘Computer A’ experiences a system crash during an active TCP connection. Consequently, the ‘Computer B’ on the other end of the connection, remains unaware of the crash and continues to transmit TCP packets. Upon rebooting, Computer A receives these residual packets from the disrupted connection. However, lacking the original context and unable to process them appropriately, Computer A typically issues a TCP reset signal to Computer B. This reset informs Computer B of the failure in the connection, prompting the user at Computer B to either attempt reestablishing the connection or take alternative actions as necessary.\n\n\nIt is possible for a third computer to monitor the TCP packets on the connection and then send a “forged” packet containing a TCP reset to one or both endpoints. The headers in the forged packet must indicate, falsely, that it came from an endpoint, not the forger. This information includes the endpoint IP addresses and port numbers. Every field in the IP and TCP headers must be set to a convincing forged value for the fake reset to trick the endpoint into closing the TCP connection. Properly formatted forged TCP resets can be a very effective way to disrupt any TCP connection that the forger can monitor.\n\n\n\nA prototype “Buster” software package was demonstrated in 1995 that would send forged resets to any TCP connection that used port numbers in a short list. Linux volunteers proposed doing something similar with Linux firewalls in 2000, an open source software, such as Snort used TCP resets to disrupt suspicious connections as early as 2003.\n(Sources: Wikipedia)"
-  },
-  {
-    "objectID": "01-learning/attacks/Stuxnet.html",
-    "href": "01-learning/attacks/Stuxnet.html",
-    "title": "Verbose Potato",
-    "section": "",
-    "text": "A malicious computer worm targeting SCADA (Supervisory Control And Data Acquisition) systems and believed to be responsible for causing substantial damage to the Iran nuclear progra in 2009.\nStuxnet specifically targets PLCs (Programmable Logic Controllers). Exploiting four zero-day flaws in the systems, functions by targeting machines using the Windows OS and network, then seeking out Siemens Step7 software.\nStuxnet has three modules: - A worm that executes all routines related to the main payload of the attack - A link file that automatically executes the propagated copies of the worm - A rootkit component responsible for hiding all malicious files and processes to prevent detection of Stuxnet"
-  },
-  {
-    "objectID": "01-learning/attacks/Stuxnet.html#how-it-works",
-    "href": "01-learning/attacks/Stuxnet.html#how-it-works",
-    "title": "Verbose Potato",
-    "section": "How it Works",
-    "text": "How it Works\nStuxnet infects PLCs by subverting the Step-7 software application that is used to reprogram the Siemens SCADA systems.\nIt is typically introduced to the target environment via an infected USB flash drive, thus crossing any air gap (a network security measure employed on one or more computers to ensure that a secure computer network is physically isolated from unsecured networks). The flash drive contains Windows shortcut files to initiate executable code. The worm then uses other exploits and techniques such as peer-to-peer remote procedure call (RPC) to infect and update other computers inside private networks that are not directly connected to the Internet. Among these exploits were RCE on a computer with Print Sharing enabled, and the LNK/PIF vulnerability, in which file execution is accomplished when an icon is viewed in Windows Explorer, negating the need for user interaction.\n\nWindows automatically executes code specified in shortcut files (.LNK/.PIF files) .LNK file is a reference to a local file. .PIF file is a shortcut to a MS-DOS application.\n\nThe worm then propagates across the network, scanning for Siemens Step7 software on computers controlling a PLC.\nStuxnet installs malware into memory block of the PLC that monitors the Profibus messaging bus of the system.\nIn the absence of either criterion, Stuxnet becomes dormant inside the computer. If both the conditions are fulfilled(frequency converter drives attached, and spins within a specified freequency range), Stuxnet introduces the infected rootkit onto the PLC and Step7 software, modifying the code and giving unexpected commands to the PLC while returning a loop of normal operation system values back to the users."
-  },
-  {
-    "objectID": "01-learning/attacks/Stuxnet.html#unusual-complexity",
-    "href": "01-learning/attacks/Stuxnet.html#unusual-complexity",
-    "title": "Verbose Potato",
-    "section": "Unusual Complexity",
-    "text": "Unusual Complexity\nFor its targets, Stuxnet contains code for a man-in-the-middle attack that fakes industrial process control sensor signals so an infected system does not shut down due to detected abnormal behaviour. Such complexity is unusual for malware. The worm consists of a layered attack against three different systems: - The Windows OS - Siemens PCS 7, WinCC and STEP7 industrial software applications that run on Windows and - One or more Siemens S7 PLCs.\nStuxnet is usually large at half a megabyte in size, and written in several different programming languages.\nThe Windows component of the malware is promicuous in that it spreads relatively quickly and indiscriminately.\n\nDriver Signing\nThe malware has both user mode and kernel mode rootkit ability under Windows, and its device drivers have been digitally signed with the private keys of two public key certificates that were stolen from separate well-known companies, JMicron and Realtek. The driver signing helped it install kernel mode rootkit drivers successfully without users being notified."
-  },
-  {
-    "objectID": "01-learning/attacks/Stuxnet.html#how-it-was-discovered",
-    "href": "01-learning/attacks/Stuxnet.html#how-it-was-discovered",
-    "title": "Verbose Potato",
-    "section": "How it was Discovered",
-    "text": "How it was Discovered\nThe timing of th discovery has been attributed to the virus accidentally spreading beyond its intended target due to a programming error introduced in an update.\n(Sources: Wikipedia)"
-  },
-  {
-    "objectID": "01-learning/lab-diagram.html#three-control-processes",
-    "href": "01-learning/lab-diagram.html#three-control-processes",
-    "title": "Lab Diagram",
-    "section": "Three Control Processes",
-    "text": "Three Control Processes\n\n1. High-speed magnetic levitation process (Maglev)\nMaglev (magnetic levitation): a method by which an object is suspended with no support other than magnetic fields (Sources: Wikipedia) - The Maglev system is nonlinear, open-loop, unstable, time-varying, and frictionless - Basic principle of operation is to apply the voltage to an electromagnet to keep a ferromagnetic sphere levitated. - The controller maintains the equilibrium state of two forces (the gravitational and electromagnetic) to keep the sphere at a desired distance from the magnet. - The Process is extremely fast; the controller’s sample time should be as short as 1 ms. (Sources: OT_testbed_description.pdf)\n\n\n2. MPS FESTO workstation (Factory)\nThe Factory mimics the industrial processing of parts. The workstation used has binary controls. - Control is performed using valves (coils on the valves) that supply air to the actuators that set them in motion. - On/off type valves are used.\n\nSolenoid valves:\nElectromechanical devices engineered to control the flow of liquids or gases automatically. Instead of requiring a human operator to physically turn a handle or adjust a wheel, a solenoid valve uses an electrical signal to open, close, or regulate fluid lines in milliseconds.\n\nHow it works:\n(Sources: ECAS on YouTube)\n\n\nWhen the valve is at rest and no electrical current is running through the coil, the valve is in its de-energised state. In a standard normally closed valve, the return spring pushes the plunger downward. The seal at the bottom of the plunger presses tightly against the valve’s inner opening (orifice). The pressure of the incoming fluid often assists in holding the seal shut. As long as no power is applied, the valve remains completely sealed and no fluid or gas can pass through.\nAn electric current (direct or alternating) is delivered to the solenoid coil.\nElectricity flows through the copper windings and generates a concentrated electromagnetic field through the centre of the coil. This magnetic field acts as a powerful magnet, attracting the ferromagnetic plunger.\nThe magnetic force overcomes the tension of the return spring, pulling the plunger upward toward the top of the tube.\nAs the plunger snaps upward, it lifts the seal off the orifice. This clears the central passageway, allowing the fluid or gas to flow through the valve body from the inlet port to the outlet port.\nAs long as electric power is continuously supplied to the coil, the magnetic field remains active, holding the plunger in the open position against the compressed spring.\n\n\nThe measurement is performed by sensors confirming the position of the item being transported (binary signal).\n\n\n\n\n\n3. Thermal stand (Heating-cooling)\nThe user influences the temperature distribution in the facility through controllable fans and heaters. The test bed can be controlled via an automation system using the Modbus communication protocol.\nThe thermal stand has six manipulated variables: Pulse Width Modulation (PWM) signals that control the fans.\n\nPulse Width Modulation: any method of representing a signal as a rectangular wave with a varying duty cycle. (Sources: Wikipedia)\n\nDuty cycle: the proportion of ‘on’ time to the regular interval or ‘period’ of time\n\nExpressed in percent, 100% being fully on; when a digital signal is on half of the time and off the other half of the time, the digital signal has a duty cycle of 50% and resembles a “square” wave. The process has seven measured output variables: temperatures in different parts of the system.\n\n\n\nThe temperature sensors communicate internally using the OneWire bus, while current and voltage measurements use dedicated electronic devices.\nAll inputs and output signals are available via the Modbus protocol."
-  },
-  {
-    "objectID": "01-learning/protocols/CTP.html",
-    "href": "01-learning/protocols/CTP.html",
-    "title": "Loop (Ethernet Configuration Testing Protocol, ECTP)",
-    "section": "",
-    "text": "Functialnality of the protocol is similar to that offered by ping but it operates at the data link layer (Layer 2) as opposed to the network layer.\n(Sources: Wikipeia)\n\n\nThe goals of the Ethernet Configuration Testing Protocol specification are:\n\nProvide the required functions to enable all forms of multi-station loop tests that are necessary to diagnose a station’s ability to communicate.\nAllow each station to assume the responsibility to diagnose its own ability to communicate.\nAllow a network management station to diagnose any other station’s ability to communicate.\nMinimise processing and memory requirements.\n\n\n\nA station using the Configuration Testing Protocol can ascertain the following: - The ability to communicate with a specific remote station. - The ability to aommunicate with some remote station. - With the help of a third party station, the ability to hear or to be heard by a specific station.\n(Sources: mit.edu/people/jhawk/ctp.html)"
-  },
-  {
-    "objectID": "01-learning/protocols/CTP.html#goals",
-    "href": "01-learning/protocols/CTP.html#goals",
-    "title": "Loop (Ethernet Configuration Testing Protocol, ECTP)",
-    "section": "",
-    "text": "The goals of the Ethernet Configuration Testing Protocol specification are:\n\nProvide the required functions to enable all forms of multi-station loop tests that are necessary to diagnose a station’s ability to communicate.\nAllow each station to assume the responsibility to diagnose its own ability to communicate.\nAllow a network management station to diagnose any other station’s ability to communicate.\nMinimise processing and memory requirements.\n\n\n\nA station using the Configuration Testing Protocol can ascertain the following: - The ability to communicate with a specific remote station. - The ability to aommunicate with some remote station. - With the help of a third party station, the ability to hear or to be heard by a specific station.\n(Sources: mit.edu/people/jhawk/ctp.html)"
-  },
-  {
-    "objectID": "01-learning/protocols/LLDP.html",
-    "href": "01-learning/protocols/LLDP.html",
-    "title": "Link Layer Discovery Protocol",
-    "section": "",
-    "text": "Link Layer Discovery Protocol\nUsed by network devices for advertising their identity, capabilities, and neighbours on a local area network based on IEEE 802 technology, principally wired Ethernet.\n(Sources: Wikipedia)"
-  },
-  {
-    "objectID": "01-learning/protocols/pkt-ModbusTCP.html",
-    "href": "01-learning/protocols/pkt-ModbusTCP.html",
-    "title": "Read Input Registers (FC04)",
-    "section": "",
-    "text": "This command is requesting the content of analog input register from the slave device.\n\n\nInput registers are read-only. They hold real-time measurement values reported by the sensor. (Sources: Seven Sensor)"
-  },
-  {
-    "objectID": "01-learning/protocols/pkt-ModbusTCP.html#input-registers-for-live-data-look-but-dont-touch",
-    "href": "01-learning/protocols/pkt-ModbusTCP.html#input-registers-for-live-data-look-but-dont-touch",
-    "title": "Read Input Registers (FC04)",
-    "section": "",
-    "text": "Input registers are read-only. They hold real-time measurement values reported by the sensor. (Sources: Seven Sensor)"
-  },
-  {
-    "objectID": "01-learning/protocols/pkt-ModbusTCP.html#holding-registers-settings-calibration-control",
-    "href": "01-learning/protocols/pkt-ModbusTCP.html#holding-registers-settings-calibration-control",
-    "title": "Read Input Registers (FC04)",
-    "section": "Holding registers: settings, calibration & control",
-    "text": "Holding registers: settings, calibration & control"
-  },
-  {
     "objectID": "01-learning/protocols/pkt-TCP.html",
     "href": "01-learning/protocols/pkt-TCP.html",
     "title": "Level: Warning",
@@ -336,6 +175,279 @@
     "text": "TCP Port numbers reused"
   },
   {
+    "objectID": "01-learning/protocols/pkt-ModbusTCP.html",
+    "href": "01-learning/protocols/pkt-ModbusTCP.html",
+    "title": "Read Input Registers (FC04)",
+    "section": "",
+    "text": "This command is requesting the content of analog input register from the slave device.\n\n\nInput registers are read-only. They hold real-time measurement values reported by the sensor. (Sources: Seven Sensor)"
+  },
+  {
+    "objectID": "01-learning/protocols/pkt-ModbusTCP.html#input-registers-for-live-data-look-but-dont-touch",
+    "href": "01-learning/protocols/pkt-ModbusTCP.html#input-registers-for-live-data-look-but-dont-touch",
+    "title": "Read Input Registers (FC04)",
+    "section": "",
+    "text": "Input registers are read-only. They hold real-time measurement values reported by the sensor. (Sources: Seven Sensor)"
+  },
+  {
+    "objectID": "01-learning/protocols/pkt-ModbusTCP.html#holding-registers-settings-calibration-control",
+    "href": "01-learning/protocols/pkt-ModbusTCP.html#holding-registers-settings-calibration-control",
+    "title": "Read Input Registers (FC04)",
+    "section": "Holding registers: settings, calibration & control",
+    "text": "Holding registers: settings, calibration & control"
+  },
+  {
+    "objectID": "01-learning/protocols/ModbusTCP.html",
+    "href": "01-learning/protocols/ModbusTCP.html",
+    "title": "Modbus/TCP (Modbus TCP/IP)",
+    "section": "",
+    "text": "Modbus messaging structure embedded inside a TCP/IP packet,\nAllows industrial devices like PLCs, I/O modules and Modbus gateways to communicate over Ethernet-based or intranet or internet networks\nDe facto automation standard\n\nPLC: a solid-state control system that has a user-programmable memory for storing instructions for the purpose of implementing specific functions such as I/O control, logic, timing, counting, three mode (PID) control, communication, arithmetic, and data and file processing (Sources: NIST GLOSSARY)\n\n\n\n\nClient (master) sends request to server (slave) devices to read or write data, and the server performs the action and responds back to the client.\n\n\nPhysical node addresses (server IDs) used in serial networks are replaced by a combination of an IP address and an optional Unit ID. - A client routes commands to specific devices by first targeting a unique IP address on the Ethernet network and then specifies a particular server through a Unit ID, once the data arrives. - Unit ID can serve two distinct purposes: ensuring a protocol compliance and routing to serial devices.\n\n\nWhen directly connecting Ethernet-native devices, the IP address already provides a unique, direct path between them, making the Unit ID redundant because there is only one device at each location. In practice, the Unit ID is typically set to 0 or 255 to ensure compliance with the Modbus TCP/IP specification. - Using these reserved values ensures the message is processed by the main controller’s application layer rather than being discarded or misinterpreted as an invalid sub-network address. - Most modern Ethernet-native servers are programmed to ignore the Unit ID entirely but setting it to 255 remains the industry-standard safe value for direct communication.\n\n\n\nUnit ID acts as a translator between a multi-device serial network and Modbus TCP/IP. - Gateway is assigned a single IP address that represents the entire serial chain. - To target a specific device, the client uses Unit IDs 1 to 247. - This allows each serial server to be individually represented and polled through the same Ethernet connection, using the Unit ID to uniquely identify the destination once the packet reaches the gateway.\n\n\n\n\nPolling: the process of repeatedly sampling the status of external devices by a client program (Sources: TechTarget)\nThis protocol allows for simultaneous communication by opening multiple TCP sockets at once, so a client can poll several different IP addresses at once rather than waiting for each device in a row But every server has a physical hardware limit on how many sockets it can maintain. (If a client attempts to open more sockets than the hardware supports, server will reject the connection.)\nBecause the protocol itself operates on a request-response basis, every command sent by the client must have a corresponding response from the server to confirm the transaction regardless of how many sockets are open.////////\n\n\nWhile a client can poll multiple gateways simultaneously, the devices behind a single gateway must still be polled sequentially. Because the gateway must translate the Ethernet message back into a serial broadcast, the RS-485 daisy chain still uses half-duplex (one-at-a-time) communication. If a client sends multiple requests to different Unit IDs on the same gateway too quickly, the gateway will buffer those requests and send them out one by one.\n(Sources: Real Time Automation)"
+  },
+  {
+    "objectID": "01-learning/protocols/ModbusTCP.html#modbus-tcpip-communication-model",
+    "href": "01-learning/protocols/ModbusTCP.html#modbus-tcpip-communication-model",
+    "title": "Modbus/TCP (Modbus TCP/IP)",
+    "section": "",
+    "text": "Client (master) sends request to server (slave) devices to read or write data, and the server performs the action and responds back to the client.\n\n\nPhysical node addresses (server IDs) used in serial networks are replaced by a combination of an IP address and an optional Unit ID. - A client routes commands to specific devices by first targeting a unique IP address on the Ethernet network and then specifies a particular server through a Unit ID, once the data arrives. - Unit ID can serve two distinct purposes: ensuring a protocol compliance and routing to serial devices.\n\n\nWhen directly connecting Ethernet-native devices, the IP address already provides a unique, direct path between them, making the Unit ID redundant because there is only one device at each location. In practice, the Unit ID is typically set to 0 or 255 to ensure compliance with the Modbus TCP/IP specification. - Using these reserved values ensures the message is processed by the main controller’s application layer rather than being discarded or misinterpreted as an invalid sub-network address. - Most modern Ethernet-native servers are programmed to ignore the Unit ID entirely but setting it to 255 remains the industry-standard safe value for direct communication.\n\n\n\nUnit ID acts as a translator between a multi-device serial network and Modbus TCP/IP. - Gateway is assigned a single IP address that represents the entire serial chain. - To target a specific device, the client uses Unit IDs 1 to 247. - This allows each serial server to be individually represented and polled through the same Ethernet connection, using the Unit ID to uniquely identify the destination once the packet reaches the gateway.\n\n\n\n\nPolling: the process of repeatedly sampling the status of external devices by a client program (Sources: TechTarget)\nThis protocol allows for simultaneous communication by opening multiple TCP sockets at once, so a client can poll several different IP addresses at once rather than waiting for each device in a row But every server has a physical hardware limit on how many sockets it can maintain. (If a client attempts to open more sockets than the hardware supports, server will reject the connection.)\nBecause the protocol itself operates on a request-response basis, every command sent by the client must have a corresponding response from the server to confirm the transaction regardless of how many sockets are open.////////\n\n\nWhile a client can poll multiple gateways simultaneously, the devices behind a single gateway must still be polled sequentially. Because the gateway must translate the Ethernet message back into a serial broadcast, the RS-485 daisy chain still uses half-duplex (one-at-a-time) communication. If a client sends multiple requests to different Unit IDs on the same gateway too quickly, the gateway will buffer those requests and send them out one by one.\n(Sources: Real Time Automation)"
+  },
+  {
+    "objectID": "01-learning/protocols/IEC.html",
+    "href": "01-learning/protocols/IEC.html",
+    "title": "International Electrotechnical Commission (IEC)",
+    "section": "",
+    "text": "An international standard defining communication protocols for intelligent electronic devices (IED) at electrical substations.\n\nSubstation is a part of an electrical generation, transmission, and distribution system. Substation transform voltage from high to low, or the reverse, or perform any of several other important functions.\n\n\n\nAn integrated microprocessor-based controller of power system equipment, such as circuit breakers, transformers and capacitor banks.\nIEDs receive data from sensors and power equipment and can issue control commands, such as tripping circuit breakers if they sense voltage, curent, or frequency anomalies, or raise/lower tap positions in order to maintain the desired voltage level. (Sources: Wikipedia)\nIn the context of IEC 61850, IED just means a device that implements one of the IEC 61850 communication protocols. Typical examples of IEDs are multi-function protection devices.\n\n\n\n\nIEC 61850 digital substations replace hardwired copper with Ethernet-based protocols - GOOSE, Sampled Values (SV) and MMS - that were engineered for speed and interoperability, not security. None of these protocols authenticate or encrypt traffic by default, which means an attacker who reaches the right network segment can sniff GOOSE messages to map breakers, inject forged trip commands, replay captured fault data, or flood the process bus to blind protection relays.\nThe securty layer designed to dfix this - the IEC 62351 series - exists, but a 2026 peer-reviewed study confirms it is “rarely fully implemented in real-world systems,” leaving most substations defended mainly by network nengineering rather than protocol security.\nThe practical answer is a layered, defence-in-depth architecture: strict IT/OT segmentation, unidirectional gateways, protocol-aware intrusion detection, IEC 62351-6 where devices support it, continuous GOOSE/SV anomaly monitoring, and rigorous vendor remote-access governance.\n(Sources: shieldworkz)\n\n\n\n\n\nA protocol specified in IEC 61850-7-2 and IEC 61850-8-1 for communication in SAS (Substation Automation Systems). The purpose of GOOSE is the transmission of data defined by a data set. Events can be distributed station-wide by using multicast ethernet addresses (publisher-subscriber).\n\nThe publish-subscribe pattern (pub/sub) is a messaging pattern in which message senders, called publishers, categorise messages into classes (or topics), and send them without needing to know which components will receive them. Message recipients, called subscribers, express interest in one or more classes and only receive messages in those classes, without needing to know the identity of the publishers.\n\nGOOSE, as well as Sampled Value Service, is an application protocol on top of Ethernet and is usually used in switched Ethernet networks for fast event exchange between substation equipment. As it sits directly on top of Ethernet it is only applicable in local networks and is not routable by IP routers.\nGOOSE is of very simple complexity and can used by much simpler devices than the more complex MMS services. GOOSE can be either configured statically and documented by an CID/SCL file or configured dynamically by manipulation of the MMS mapped Goose Control Block via MMS read and write services.\n(Sources: libiec61850, Wikipedia)\n\n\n\nSpecified in IEC 61850-9-2. A publisher-subscriber type communication. This protocol is used for information exchange between Merging Units and IEDs in a Substation over the Ethernet\nThe concept of SV communication is that the publisher periodically sends with exactly defined time intervals. The time interval depends on two factors: measured signal frequency and Samples Per Period (SPP).\nSV services also uses a special protocol on top of ethernet for fast distribution of sampled values inside of the substation, according to the publisher/subscriber model. There can either be a single subscriber (in case of unicast sampled-values) or multiple subscribers. In the latter case multicast addresses are used and the subscribers (clients) need to be configured to listen to the specified multicast address. The subscriber address is part of the SVCB (Sampled Values Control Block).\n(Sources: libiec61850)"
+  },
+  {
+    "objectID": "01-learning/protocols/IEC.html#iec-61850-standard",
+    "href": "01-learning/protocols/IEC.html#iec-61850-standard",
+    "title": "International Electrotechnical Commission (IEC)",
+    "section": "",
+    "text": "An international standard defining communication protocols for intelligent electronic devices (IED) at electrical substations.\n\nSubstation is a part of an electrical generation, transmission, and distribution system. Substation transform voltage from high to low, or the reverse, or perform any of several other important functions.\n\n\n\nAn integrated microprocessor-based controller of power system equipment, such as circuit breakers, transformers and capacitor banks.\nIEDs receive data from sensors and power equipment and can issue control commands, such as tripping circuit breakers if they sense voltage, curent, or frequency anomalies, or raise/lower tap positions in order to maintain the desired voltage level. (Sources: Wikipedia)\nIn the context of IEC 61850, IED just means a device that implements one of the IEC 61850 communication protocols. Typical examples of IEDs are multi-function protection devices."
+  },
+  {
+    "objectID": "01-learning/protocols/IEC.html#vulnerabilities",
+    "href": "01-learning/protocols/IEC.html#vulnerabilities",
+    "title": "International Electrotechnical Commission (IEC)",
+    "section": "",
+    "text": "IEC 61850 digital substations replace hardwired copper with Ethernet-based protocols - GOOSE, Sampled Values (SV) and MMS - that were engineered for speed and interoperability, not security. None of these protocols authenticate or encrypt traffic by default, which means an attacker who reaches the right network segment can sniff GOOSE messages to map breakers, inject forged trip commands, replay captured fault data, or flood the process bus to blind protection relays.\nThe securty layer designed to dfix this - the IEC 62351 series - exists, but a 2026 peer-reviewed study confirms it is “rarely fully implemented in real-world systems,” leaving most substations defended mainly by network nengineering rather than protocol security.\nThe practical answer is a layered, defence-in-depth architecture: strict IT/OT segmentation, unidirectional gateways, protocol-aware intrusion detection, IEC 62351-6 where devices support it, continuous GOOSE/SV anomaly monitoring, and rigorous vendor remote-access governance.\n(Sources: shieldworkz)"
+  },
+  {
+    "objectID": "01-learning/protocols/IEC.html#protocols",
+    "href": "01-learning/protocols/IEC.html#protocols",
+    "title": "International Electrotechnical Commission (IEC)",
+    "section": "",
+    "text": "A protocol specified in IEC 61850-7-2 and IEC 61850-8-1 for communication in SAS (Substation Automation Systems). The purpose of GOOSE is the transmission of data defined by a data set. Events can be distributed station-wide by using multicast ethernet addresses (publisher-subscriber).\n\nThe publish-subscribe pattern (pub/sub) is a messaging pattern in which message senders, called publishers, categorise messages into classes (or topics), and send them without needing to know which components will receive them. Message recipients, called subscribers, express interest in one or more classes and only receive messages in those classes, without needing to know the identity of the publishers.\n\nGOOSE, as well as Sampled Value Service, is an application protocol on top of Ethernet and is usually used in switched Ethernet networks for fast event exchange between substation equipment. As it sits directly on top of Ethernet it is only applicable in local networks and is not routable by IP routers.\nGOOSE is of very simple complexity and can used by much simpler devices than the more complex MMS services. GOOSE can be either configured statically and documented by an CID/SCL file or configured dynamically by manipulation of the MMS mapped Goose Control Block via MMS read and write services.\n(Sources: libiec61850, Wikipedia)\n\n\n\nSpecified in IEC 61850-9-2. A publisher-subscriber type communication. This protocol is used for information exchange between Merging Units and IEDs in a Substation over the Ethernet\nThe concept of SV communication is that the publisher periodically sends with exactly defined time intervals. The time interval depends on two factors: measured signal frequency and Samples Per Period (SPP).\nSV services also uses a special protocol on top of ethernet for fast distribution of sampled values inside of the substation, according to the publisher/subscriber model. There can either be a single subscriber (in case of unicast sampled-values) or multiple subscribers. In the latter case multicast addresses are used and the subscribers (clients) need to be configured to listen to the specified multicast address. The subscriber address is part of the SVCB (Sampled Values Control Block).\n(Sources: libiec61850)"
+  },
+  {
+    "objectID": "01-learning/protocols/DNP.html",
+    "href": "01-learning/protocols/DNP.html",
+    "title": "Distributed Network Protocol 3 (DNP3)",
+    "section": "",
+    "text": "A set of communications protocols used between components in process automation systems. Its main use is in utilities such as electric and water companies.\nDeveoped for communications between various types of data acquisition and control equipment. It plays a crucial role in SCADA systems, where it is used by SCADA Master Stations (a.k.a. Control Centers), remote terminal units (RTUs), and intelligent electronic devices (IEDs). It is primarily used for communications between a master station and RTUs or IEDs. ICCP, the Inter-Control Center Communication Protocol (a part of IEC 60870-6), is used for inter-master station communications. (Competing standards include the older Modbus protocol and the newer IEC 61850 protocol.)\n\n\nAn RTU monitors the field digital and analog parameters and trasmits data to a SCADA Master Station. It runs setup software to connect data input streams to data output streams, define communication protocols, and trouble shoot installation problems in the field.\n\n\n\nBecause smart grid application generally assume access by third party to the same physical networks and underlying IP infrastructure of the grid, much work has been done to add Secure Authenticaion features to the DNP3 protocol.\nIt is recommended to use DNP3 with TLS (Transport Layer Security), in accordance with IEC 62351-3.\n\n\n\n\nRTU (Remote Terminal Unit) is a microprocessor-controlled electronic device that interfaces objects in the physical world to a distributed control system or SCADA system by transmitting telemetry data to a master system, and by using messages from the master supervisory system to control connected objects.\n\nRTU monitors data points and generates events when it determines that the data should be reported (for example, when it changes value). These events are each placed in one of three buffers, associated with “Classes” 1, 2 and 3. (Class 0 is defined as the “static” or current status of the monitored data)\nRTU is initially interrogated with what DNP3 terms an “Integrity Poll” (a combined Read of Class 1, 2, 3 and 0 data). This causes the RTU to send all buffered events and also all static point data to the Master station. Following this, the Master polls for the event data by reading Class 1, Class 2 or Class 3. The reading of the classes can all be performed together or each class can be read at a different rate, providing a mechanism to create different reporting priorities for the different classes. After an Integriy Poll, only significant data changes are sent. This can result in significantly more responsive data retrieval than polling everything, all the time, irrespective of whether it has changed significanlty.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/protocols/DNP.html#what-it-does",
+    "href": "01-learning/protocols/DNP.html#what-it-does",
+    "title": "Distributed Network Protocol 3 (DNP3)",
+    "section": "",
+    "text": "An RTU monitors the field digital and analog parameters and trasmits data to a SCADA Master Station. It runs setup software to connect data input streams to data output streams, define communication protocols, and trouble shoot installation problems in the field."
+  },
+  {
+    "objectID": "01-learning/protocols/DNP.html#security",
+    "href": "01-learning/protocols/DNP.html#security",
+    "title": "Distributed Network Protocol 3 (DNP3)",
+    "section": "",
+    "text": "Because smart grid application generally assume access by third party to the same physical networks and underlying IP infrastructure of the grid, much work has been done to add Secure Authenticaion features to the DNP3 protocol.\nIt is recommended to use DNP3 with TLS (Transport Layer Security), in accordance with IEC 62351-3."
+  },
+  {
+    "objectID": "01-learning/protocols/DNP.html#how-it-works",
+    "href": "01-learning/protocols/DNP.html#how-it-works",
+    "title": "Distributed Network Protocol 3 (DNP3)",
+    "section": "",
+    "text": "RTU (Remote Terminal Unit) is a microprocessor-controlled electronic device that interfaces objects in the physical world to a distributed control system or SCADA system by transmitting telemetry data to a master system, and by using messages from the master supervisory system to control connected objects.\n\nRTU monitors data points and generates events when it determines that the data should be reported (for example, when it changes value). These events are each placed in one of three buffers, associated with “Classes” 1, 2 and 3. (Class 0 is defined as the “static” or current status of the monitored data)\nRTU is initially interrogated with what DNP3 terms an “Integrity Poll” (a combined Read of Class 1, 2, 3 and 0 data). This causes the RTU to send all buffered events and also all static point data to the Master station. Following this, the Master polls for the event data by reading Class 1, Class 2 or Class 3. The reading of the classes can all be performed together or each class can be read at a different rate, providing a mechanism to create different reporting priorities for the different classes. After an Integriy Poll, only significant data changes are sent. This can result in significantly more responsive data retrieval than polling everything, all the time, irrespective of whether it has changed significanlty.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/protocols/CDP.html",
+    "href": "01-learning/protocols/CDP.html",
+    "title": "CDP Cisco Discovery Protocol",
+    "section": "",
+    "text": "Used for collecting directly connected neighbour device information.\n\n\n(Sources: Cisco Learning Network)"
+  },
+  {
+    "objectID": "01-learning/protocols/CDP.html#how-cdp-works",
+    "href": "01-learning/protocols/CDP.html#how-cdp-works",
+    "title": "CDP Cisco Discovery Protocol",
+    "section": "",
+    "text": "(Sources: Cisco Learning Network)"
+  },
+  {
+    "objectID": "01-learning/lab-diagram.html#three-control-processes",
+    "href": "01-learning/lab-diagram.html#three-control-processes",
+    "title": "Lab Diagram",
+    "section": "Three Control Processes",
+    "text": "Three Control Processes\n\n1. High-speed magnetic levitation process (Maglev)\nMaglev (magnetic levitation): a method by which an object is suspended with no support other than magnetic fields (Sources: Wikipedia) - The Maglev system is nonlinear, open-loop, unstable, time-varying, and frictionless - Basic principle of operation is to apply the voltage to an electromagnet to keep a ferromagnetic sphere levitated. - The controller maintains the equilibrium state of two forces (the gravitational and electromagnetic) to keep the sphere at a desired distance from the magnet. - The Process is extremely fast; the controller’s sample time should be as short as 1 ms. (Sources: OT_testbed_description.pdf)\n\n\n2. MPS FESTO workstation (Factory)\nThe Factory mimics the industrial processing of parts. The workstation used has binary controls. - Control is performed using valves (coils on the valves) that supply air to the actuators that set them in motion. - On/off type valves are used.\n\nSolenoid valves:\nElectromechanical devices engineered to control the flow of liquids or gases automatically. Instead of requiring a human operator to physically turn a handle or adjust a wheel, a solenoid valve uses an electrical signal to open, close, or regulate fluid lines in milliseconds.\n\nHow it works:\n(Sources: ECAS on YouTube)\n\n\nWhen the valve is at rest and no electrical current is running through the coil, the valve is in its de-energised state. In a standard normally closed valve, the return spring pushes the plunger downward. The seal at the bottom of the plunger presses tightly against the valve’s inner opening (orifice). The pressure of the incoming fluid often assists in holding the seal shut. As long as no power is applied, the valve remains completely sealed and no fluid or gas can pass through.\nAn electric current (direct or alternating) is delivered to the solenoid coil.\nElectricity flows through the copper windings and generates a concentrated electromagnetic field through the centre of the coil. This magnetic field acts as a powerful magnet, attracting the ferromagnetic plunger.\nThe magnetic force overcomes the tension of the return spring, pulling the plunger upward toward the top of the tube.\nAs the plunger snaps upward, it lifts the seal off the orifice. This clears the central passageway, allowing the fluid or gas to flow through the valve body from the inlet port to the outlet port.\nAs long as electric power is continuously supplied to the coil, the magnetic field remains active, holding the plunger in the open position against the compressed spring.\n\n\nThe measurement is performed by sensors confirming the position of the item being transported (binary signal).\n\n\n\n\n\n3. Thermal stand (Heating-cooling)\nThe user influences the temperature distribution in the facility through controllable fans and heaters. The test bed can be controlled via an automation system using the Modbus communication protocol.\nThe thermal stand has six manipulated variables: Pulse Width Modulation (PWM) signals that control the fans.\n\nPulse Width Modulation: any method of representing a signal as a rectangular wave with a varying duty cycle. (Sources: Wikipedia)\n\nDuty cycle: the proportion of ‘on’ time to the regular interval or ‘period’ of time\n\nExpressed in percent, 100% being fully on; when a digital signal is on half of the time and off the other half of the time, the digital signal has a duty cycle of 50% and resembles a “square” wave. The process has seven measured output variables: temperatures in different parts of the system.\n\n\n\nThe temperature sensors communicate internally using the OneWire bus, while current and voltage measurements use dedicated electronic devices.\nAll inputs and output signals are available via the Modbus protocol."
+  },
+  {
+    "objectID": "01-learning/attacks/Stuxnet.html",
+    "href": "01-learning/attacks/Stuxnet.html",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "A malicious computer worm targeting SCADA (Supervisory Control And Data Acquisition) systems and believed to be responsible for causing substantial damage to the Iran nuclear progra in 2009.\nStuxnet specifically targets PLCs (Programmable Logic Controllers). Exploiting four zero-day flaws in the systems, functions by targeting machines using the Windows OS and network, then seeking out Siemens Step7 software.\nStuxnet has three modules: - A worm that executes all routines related to the main payload of the attack - A link file that automatically executes the propagated copies of the worm - A rootkit component responsible for hiding all malicious files and processes to prevent detection of Stuxnet"
+  },
+  {
+    "objectID": "01-learning/attacks/Stuxnet.html#how-it-works",
+    "href": "01-learning/attacks/Stuxnet.html#how-it-works",
+    "title": "Verbose Potato",
+    "section": "How it Works",
+    "text": "How it Works\nStuxnet infects PLCs by subverting the Step-7 software application that is used to reprogram the Siemens SCADA systems.\nIt is typically introduced to the target environment via an infected USB flash drive, thus crossing any air gap (a network security measure employed on one or more computers to ensure that a secure computer network is physically isolated from unsecured networks). The flash drive contains Windows shortcut files to initiate executable code. The worm then uses other exploits and techniques such as peer-to-peer remote procedure call (RPC) to infect and update other computers inside private networks that are not directly connected to the Internet. Among these exploits were RCE on a computer with Print Sharing enabled, and the LNK/PIF vulnerability, in which file execution is accomplished when an icon is viewed in Windows Explorer, negating the need for user interaction.\n\nWindows automatically executes code specified in shortcut files (.LNK/.PIF files) .LNK file is a reference to a local file. .PIF file is a shortcut to a MS-DOS application.\n\nThe worm then propagates across the network, scanning for Siemens Step7 software on computers controlling a PLC.\nStuxnet installs malware into memory block of the PLC that monitors the Profibus messaging bus of the system.\nIn the absence of either criterion, Stuxnet becomes dormant inside the computer. If both the conditions are fulfilled(frequency converter drives attached, and spins within a specified freequency range), Stuxnet introduces the infected rootkit onto the PLC and Step7 software, modifying the code and giving unexpected commands to the PLC while returning a loop of normal operation system values back to the users."
+  },
+  {
+    "objectID": "01-learning/attacks/Stuxnet.html#unusual-complexity",
+    "href": "01-learning/attacks/Stuxnet.html#unusual-complexity",
+    "title": "Verbose Potato",
+    "section": "Unusual Complexity",
+    "text": "Unusual Complexity\nFor its targets, Stuxnet contains code for a man-in-the-middle attack that fakes industrial process control sensor signals so an infected system does not shut down due to detected abnormal behaviour. Such complexity is unusual for malware. The worm consists of a layered attack against three different systems: - The Windows OS - Siemens PCS 7, WinCC and STEP7 industrial software applications that run on Windows and - One or more Siemens S7 PLCs.\nStuxnet is usually large at half a megabyte in size, and written in several different programming languages.\nThe Windows component of the malware is promicuous in that it spreads relatively quickly and indiscriminately.\n\nDriver Signing\nThe malware has both user mode and kernel mode rootkit ability under Windows, and its device drivers have been digitally signed with the private keys of two public key certificates that were stolen from separate well-known companies, JMicron and Realtek. The driver signing helped it install kernel mode rootkit drivers successfully without users being notified."
+  },
+  {
+    "objectID": "01-learning/attacks/Stuxnet.html#how-it-was-discovered",
+    "href": "01-learning/attacks/Stuxnet.html#how-it-was-discovered",
+    "title": "Verbose Potato",
+    "section": "How it was Discovered",
+    "text": "How it was Discovered\nThe timing of th discovery has been attributed to the virus accidentally spreading beyond its intended target due to a programming error introduced in an update.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/attacks/cyber-kill-chain.html",
+    "href": "01-learning/attacks/cyber-kill-chain.html",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "Developed by Lockheed Martin, cyber kill chain reveals the phases of a cyberattack: from early reconnaissance to the goal of data exfiltration. The kill chain can also be used as a management tool to help continuously improve network defence."
+  },
+  {
+    "objectID": "01-learning/attacks/cyber-kill-chain.html#phases-of-the-intrusion-kill-chain",
+    "href": "01-learning/attacks/cyber-kill-chain.html#phases-of-the-intrusion-kill-chain",
+    "title": "Verbose Potato",
+    "section": "Phases of the Intrusion Kill Chain",
+    "text": "Phases of the Intrusion Kill Chain\n\nReconnaissance - Research, identification, and selection of targets\nWeaponisation - Create remote access malware weapon, such as a virus or worm, tailored to one or more vulnerabilities\nDelivery - Transmission of weapon to target (e.g. via email attachments, websites, or USB drives)\nExploitation - Once delivered, the weapon’s code is triggered, exploiting vulnerable applications or systems\nInstallation - The weapon installs a backdoor on a target’s system allowing persistent access\nCommand & Control - Outside server communicates with the weapons providing “hands on keyboard access” inside the target’s network\nActions on Objective - The attacker works to achieve the objective of the intrusion, which can include exfiltration or destruction of data, ransom, or intrusion of another target"
+  },
+  {
+    "objectID": "01-learning/attacks/cyber-kill-chain.html#defensive-courses-of-action",
+    "href": "01-learning/attacks/cyber-kill-chain.html#defensive-courses-of-action",
+    "title": "Verbose Potato",
+    "section": "Defensive courses of action",
+    "text": "Defensive courses of action\n\nDetect - Determine whether an intruder is present\nDeny - Prevent information disclosure and unauthorised access\nDisrupt - Stop or change outbound traffic (to attacker)\nDegrade - Counter-attack command and control\nDeceive - Interfere with command and control\nContain - Network segmentation changes"
+  },
+  {
+    "objectID": "01-learning/attacks/cyber-kill-chain.html#alternatives-fireeyes-kill-chain",
+    "href": "01-learning/attacks/cyber-kill-chain.html#alternatives-fireeyes-kill-chain",
+    "title": "Verbose Potato",
+    "section": "Alternatives: FireEye’s kill chain",
+    "text": "Alternatives: FireEye’s kill chain\n\nReconnaissance - Scan for vulnerabilities, researching potential entry points, and identifying potential targets within the organisation\nInitial Intrusion - Exploit vulnerabilities in software or systems, utilising social engineering techniques to trick users, or using other methods to gain initial access\nEstablish a Backdoor\nObtain User Credentials - Keylogging, phishing, or exploiting weak authentication mechanisms\nInstall Various Utilities - Remote access Trojans (RATs), keyloggers, etc.\nPrivilege Escalation / Lateral Movement / Data Exfiltration\nMaintain Persistence - Evade detection, update their tools, and adapting to any security measures put in place"
+  },
+  {
+    "objectID": "01-learning/attacks/cyber-kill-chain.html#critiques",
+    "href": "01-learning/attacks/cyber-kill-chain.html#critiques",
+    "title": "Verbose Potato",
+    "section": "Critiques",
+    "text": "Critiques\nTraditional cyber kill chain isn’t suitable to model the insider threat. The Unified Kill Chain was developed in 2017 to overcome common critiques against the traditional cyber kill chain, by uniting and extending Lockheed Martin’s kill chain and MITRE’s ATT&CK frame work.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/attacks/TCP-RST-attack.html",
+    "href": "01-learning/attacks/TCP-RST-attack.html",
+    "title": "TCP reset attack",
+    "section": "",
+    "text": "(Also known as a forged TCP reset or spoofed TCP reset)\nA way to terminate a TCP connection by sending a forged TCP reset packet.\nThis tampering technique can be used by a firewall or abused by a malicious attacker to interrupt Internet connections.\nAs of 2025, the Great Firewall of China, Iranian Internet censors, and Indonesian TKPPSE Firewall system are known to use TCP reset attacks to interfere with and block connections as a major method to carry out Internet censorship.\n\n\n‘Computer A’ experiences a system crash during an active TCP connection. Consequently, the ‘Computer B’ on the other end of the connection, remains unaware of the crash and continues to transmit TCP packets. Upon rebooting, Computer A receives these residual packets from the disrupted connection. However, lacking the original context and unable to process them appropriately, Computer A typically issues a TCP reset signal to Computer B. This reset informs Computer B of the failure in the connection, prompting the user at Computer B to either attempt reestablishing the connection or take alternative actions as necessary.\n\n\nIt is possible for a third computer to monitor the TCP packets on the connection and then send a “forged” packet containing a TCP reset to one or both endpoints. The headers in the forged packet must indicate, falsely, that it came from an endpoint, not the forger. This information includes the endpoint IP addresses and port numbers. Every field in the IP and TCP headers must be set to a convincing forged value for the fake reset to trick the endpoint into closing the TCP connection. Properly formatted forged TCP resets can be a very effective way to disrupt any TCP connection that the forger can monitor.\n\n\n\nA prototype “Buster” software package was demonstrated in 1995 that would send forged resets to any TCP connection that used port numbers in a short list. Linux volunteers proposed doing something similar with Linux firewalls in 2000, an open source software, such as Snort used TCP resets to disrupt suspicious connections as early as 2003.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/attacks/TCP-RST-attack.html#use-case",
+    "href": "01-learning/attacks/TCP-RST-attack.html#use-case",
+    "title": "TCP reset attack",
+    "section": "",
+    "text": "‘Computer A’ experiences a system crash during an active TCP connection. Consequently, the ‘Computer B’ on the other end of the connection, remains unaware of the crash and continues to transmit TCP packets. Upon rebooting, Computer A receives these residual packets from the disrupted connection. However, lacking the original context and unable to process them appropriately, Computer A typically issues a TCP reset signal to Computer B. This reset informs Computer B of the failure in the connection, prompting the user at Computer B to either attempt reestablishing the connection or take alternative actions as necessary.\n\n\nIt is possible for a third computer to monitor the TCP packets on the connection and then send a “forged” packet containing a TCP reset to one or both endpoints. The headers in the forged packet must indicate, falsely, that it came from an endpoint, not the forger. This information includes the endpoint IP addresses and port numbers. Every field in the IP and TCP headers must be set to a convincing forged value for the fake reset to trick the endpoint into closing the TCP connection. Properly formatted forged TCP resets can be a very effective way to disrupt any TCP connection that the forger can monitor.\n\n\n\nA prototype “Buster” software package was demonstrated in 1995 that would send forged resets to any TCP connection that used port numbers in a short list. Linux volunteers proposed doing something similar with Linux firewalls in 2000, an open source software, such as Snort used TCP resets to disrupt suspicious connections as early as 2003.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/network.html",
+    "href": "01-learning/network.html",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "The process of sending data one bit at a time, sequentially, over a communication channel or computer bus.\nUsed for all long-haul communication and most computer networks, where the cost of cable and difficulty of synchronisation make parallel communication impractical.\nMany serial communication systems were originally designed to transfer data over relatively large distances through some of data cable. Practically all long-distance communication transmits data one bit at a time, rather than in parallel, because it reduces the cost of the cable.\nExamples of architectures: Ethernet, Profibus, etc."
+  },
+  {
+    "objectID": "01-learning/network.html#serial-communication",
+    "href": "01-learning/network.html#serial-communication",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "The process of sending data one bit at a time, sequentially, over a communication channel or computer bus.\nUsed for all long-haul communication and most computer networks, where the cost of cable and difficulty of synchronisation make parallel communication impractical.\nMany serial communication systems were originally designed to transfer data over relatively large distances through some of data cable. Practically all long-distance communication transmits data one bit at a time, rather than in parallel, because it reduces the cost of the cable.\nExamples of architectures: Ethernet, Profibus, etc."
+  },
+  {
+    "objectID": "01-learning/protocols/CTP.html",
+    "href": "01-learning/protocols/CTP.html",
+    "title": "Loop (Ethernet Configuration Testing Protocol, ECTP)",
+    "section": "",
+    "text": "Functialnality of the protocol is similar to that offered by ping but it operates at the data link layer (Layer 2) as opposed to the network layer.\n(Sources: Wikipeia)\n\n\nThe goals of the Ethernet Configuration Testing Protocol specification are:\n\nProvide the required functions to enable all forms of multi-station loop tests that are necessary to diagnose a station’s ability to communicate.\nAllow each station to assume the responsibility to diagnose its own ability to communicate.\nAllow a network management station to diagnose any other station’s ability to communicate.\nMinimise processing and memory requirements.\n\n\n\nA station using the Configuration Testing Protocol can ascertain the following: - The ability to communicate with a specific remote station. - The ability to aommunicate with some remote station. - With the help of a third party station, the ability to hear or to be heard by a specific station.\n(Sources: mit.edu/people/jhawk/ctp.html)"
+  },
+  {
+    "objectID": "01-learning/protocols/CTP.html#goals",
+    "href": "01-learning/protocols/CTP.html#goals",
+    "title": "Loop (Ethernet Configuration Testing Protocol, ECTP)",
+    "section": "",
+    "text": "The goals of the Ethernet Configuration Testing Protocol specification are:\n\nProvide the required functions to enable all forms of multi-station loop tests that are necessary to diagnose a station’s ability to communicate.\nAllow each station to assume the responsibility to diagnose its own ability to communicate.\nAllow a network management station to diagnose any other station’s ability to communicate.\nMinimise processing and memory requirements.\n\n\n\nA station using the Configuration Testing Protocol can ascertain the following: - The ability to communicate with a specific remote station. - The ability to aommunicate with some remote station. - With the help of a third party station, the ability to hear or to be heard by a specific station.\n(Sources: mit.edu/people/jhawk/ctp.html)"
+  },
+  {
+    "objectID": "01-learning/protocols/DTP.html",
+    "href": "01-learning/protocols/DTP.html",
+    "title": "Dynamic Trunking Protocol",
+    "section": "",
+    "text": "Dynamic Trunking Protocol\nA proprietary link layer protocol developed by Cisco Systems for the purpose of negotiating trunking on a link between two switches participating in a VLAN, and for negotiating the type of trunking encapsulation (802.1Q) to be used. (Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/protocols/LLDP.html",
+    "href": "01-learning/protocols/LLDP.html",
+    "title": "Link Layer Discovery Protocol",
+    "section": "",
+    "text": "Link Layer Discovery Protocol\nUsed by network devices for advertising their identity, capabilities, and neighbours on a local area network based on IEEE 802 technology, principally wired Ethernet.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/protocols/OPC.html",
+    "href": "01-learning/protocols/OPC.html",
+    "title": "Open Platform Communications",
+    "section": "",
+    "text": "Open Platform Communications\nA series of standards and specifications for industrial telecommunication. They are based on Object Linking and Embedding (OLE) for process control.\n\nOLE is a propiretary technology developed by Microsoft that allows embedding and linking to documents and other objects. OLE allows an editing application to export part of a document to another editing application and then import it with additional content. The main benefit of OLE is to add different kinds of data to a document from different applications, like a text editor and an image editor. This creates a Compound File Binary Format document and a master file to which the document makes reference.\n\nOPC specifies the communication of real-time plant data between control devices from different manufacturers.\n(Sources: Wikipedia)"
+  },
+  {
+    "objectID": "01-learning/protocols/pkt-SSDP.html",
+    "href": "01-learning/protocols/pkt-SSDP.html",
+    "title": "DIAL Service Discovery",
+    "section": "",
+    "text": "DIAL–for DIscovery And Launch– is a simple protocol that second-screen devices can use to discover and launch apps on first-screen devices. (Sources: DIAL) - Removes the pain of having to launch the required app on the first-screen before interacting with it from their second-screen. - Only requirement is that both first and second-screens are connected to the same home network. (Sources: NCSC)\n\n\n\nalt text\n\n\nA DIAL client that wishes to discover DIAL servers SHALL send an M-SEARCH request over UDP to the IPv4 multicast address 239.255.255.250 and UDP port 1900 including the Search Target header (ST)\nurn:dial-multiscreen-org:service:dial:1\n(Sources: Netflix, DIAL protocol specification Version 1.6.4)\n\n\nThe “M-” prefix indicates the request is a “mandatory” request within the HTTP Extension Framework.\n\n\nDefines the scope of extension.\n\n\n\nSeconds to delay response\n\n\n\nIdentify the specific type of device or service a client is searching for on a local network"
+  },
+  {
+    "objectID": "01-learning/protocols/pkt-SSDP.html#m-search-request",
+    "href": "01-learning/protocols/pkt-SSDP.html#m-search-request",
+    "title": "DIAL Service Discovery",
+    "section": "",
+    "text": "The “M-” prefix indicates the request is a “mandatory” request within the HTTP Extension Framework.\n\n\nDefines the scope of extension.\n\n\n\nSeconds to delay response\n\n\n\nIdentify the specific type of device or service a client is searching for on a local network"
+  },
+  {
+    "objectID": "01-learning/protocols/PNIO.html",
+    "href": "01-learning/protocols/PNIO.html",
+    "title": "PROFINET IO (PN-IO)",
+    "section": "",
+    "text": "A fieldbus protocol for decentralised Input/Output. (Sources: Wireshark Wiki)\nUsed for communication in industrial control systems between PLCs and field devices (sensors, actuators, drives). (Sources: Medium @nahit.sogutlu)\nWorks on top of Ethernet and has 4 communication channels:\n\nTCP/IP for non-time-critical tasks such as configuration\nPROFINET Real-Time (RT) for time-critical data exchange\nPROFINET Isochronous Real-Time (IRT): a step beyond RT adds syncrhonisation and minimised network jitter\nTime Sensitive Networking (TSN)"
+  },
+  {
+    "objectID": "01-learning/protocols/PNIO.html#fieldbus-protocol",
+    "href": "01-learning/protocols/PNIO.html#fieldbus-protocol",
+    "title": "PROFINET IO (PN-IO)",
+    "section": "fieldbus protocol",
+    "text": "fieldbus protocol\nA digital, serial, multi-drop, two-way data bus or communication path or link between low-level industrial field equipment such as sensors, transducers, actuators, local controllers, and even control room devices.\n\nMulti-Drop Bus (MDB) – what is different from general buses? A computer bus able to connect three or more devices. A process of arbitration determines which device sends information at any point. The other devices listen for the data they are intended to receive.\nMultidrop buses have the advantage of simplicity and extensibility, but their differing electrical characteristics make them relatively unsuitable for high frequency or high bandwidth applications. (Sources: Wikipedia - Multidrop bus)\nTransducer Capabilities: provide the ability for computing devices to interact directly with physical entities of interest. The two types: sensing and actuating (Sources: NIST GLOSSARY)\n\n\nWhy need fieldbus?\nUse of fieldbus technologies eliminates the need for point-to-point wiring between the controller and each device. A protocol is used to define messages over the fieldbus network, and each message identifies a particular sensor on the network. (Sources: NIST GLOSSARY)"
+  },
+  {
+    "objectID": "01-learning/protocols/PNIO.html#decentralised-io-vs-centralised-control-systems",
+    "href": "01-learning/protocols/PNIO.html#decentralised-io-vs-centralised-control-systems",
+    "title": "PROFINET IO (PN-IO)",
+    "section": "Decentralised I/O (vs Centralised Control Systems)",
+    "text": "Decentralised I/O (vs Centralised Control Systems)\nTraditional centralised systems route all I/O signals back to a main control cabinet housing PLCs or distributed control systems. - Advantage: Programming stays simple because all logic resides in one controller. - Challenges: - Extensive wiring runs increase installation costs: field devices transmit signals over long cable runs to the central controller). - Create potential failure points: signal quality degrades over long distances. Plus, the central controller becomes a single point of failure that can shut down entire production areas. - Usage: - Smaller facilities with I/O points clustered near the control room - Preferred when tight integration between different processes is required\n\nDecentralised I/O systems\nSmart I/O modules with built-in processing power connect directly to field devices and make local decisions. These modules communicate with higher-level controllers through industrial networks like Ethernet/IP or Profinet. - Advantages: - Wiring costs drop dramatically - Response times improve - System reliability increases because failures in one area don’t affect others - Tradeoffs: - Higher upfront costs for intelligent I/O modules compared to simple remote I/O - Network management becomes more complex, requiring expertise in industrial communication protocols (Sources: Global Electronic Services)"
+  },
+  {
     "objectID": "01-learning/protocols/SSDP.html",
     "href": "01-learning/protocols/SSDP.html",
     "title": "SSDP (Simple Service Discovery Protocol)",
@@ -354,14 +466,21 @@
     "href": "01-learning/protocols/TCP-port.html",
     "title": "Verbose Potato",
     "section": "",
-    "text": "The complete Modbus TCP/IP Application Data Unit is embedded into the data field of a standard TCP frame and sent via TCP to well-known system port 502, which is specifically reserved for Modbus applications.\nModbus TCP/IP clients and servers listen and receive Modbus message over Ethernet via port 502.\n(Sources: Introduction to Modbus TCP/IP)"
+    "text": "(De-assigned in February 2025 and remains “Reserved” status)\nCompressNET was a protocol for compressing data in transit; compress packets before sending them, decompress on arrival, save bandwidth\n\n\n\nPort 3 has no legitimate listening on modern systems. Some security databases have flagged port 3 as historically associated with trojan activity, though thisis not specific to the port itself. Malware can bind to any port, and low-numbered ports with no expected service make convenient hiding spots precisely because no one monitors them. (Sources: connected.app)"
+  },
+  {
+    "objectID": "01-learning/protocols/TCP-port.html#tcp-port-3",
+    "href": "01-learning/protocols/TCP-port.html#tcp-port-3",
+    "title": "Verbose Potato",
+    "section": "",
+    "text": "(De-assigned in February 2025 and remains “Reserved” status)\nCompressNET was a protocol for compressing data in transit; compress packets before sending them, decompress on arrival, save bandwidth\n\n\n\nPort 3 has no legitimate listening on modern systems. Some security databases have flagged port 3 as historically associated with trojan activity, though thisis not specific to the port itself. Malware can bind to any port, and low-numbered ports with no expected service make convenient hiding spots precisely because no one monitors them. (Sources: connected.app)"
   },
   {
     "objectID": "01-learning/protocols/TCP-port.html#tcp-port-502",
     "href": "01-learning/protocols/TCP-port.html#tcp-port-502",
     "title": "Verbose Potato",
-    "section": "",
-    "text": "The complete Modbus TCP/IP Application Data Unit is embedded into the data field of a standard TCP frame and sent via TCP to well-known system port 502, which is specifically reserved for Modbus applications.\nModbus TCP/IP clients and servers listen and receive Modbus message over Ethernet via port 502.\n(Sources: Introduction to Modbus TCP/IP)"
+    "section": "TCP Port 502",
+    "text": "TCP Port 502\nThe complete Modbus TCP/IP Application Data Unit is embedded into the data field of a standard TCP frame and sent via TCP to well-known system port 502, which is specifically reserved for Modbus applications.\nModbus TCP/IP clients and servers listen and receive Modbus message over Ethernet via port 502.\n(Sources: Introduction to Modbus TCP/IP)"
   },
   {
     "objectID": "01-learning/protocols/TCP-port.html#tcp-port-139",

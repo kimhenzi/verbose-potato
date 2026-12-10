@@ -40,3 +40,11 @@ Because the gateway must translate the Ethernet message back into a serial broad
 If a client sends multiple requests to different Unit IDs on the same gateway too quickly, the gateway will buffer those requests and send them out one by one.
 
 (Sources: Real Time Automation)
+
+
+# Modbus Security protocol
+The new protocol provides robust protection through the blending of Transport Layer Security (TLS) with the traditinal Modbus protocol.
+TLS will encapsulate Modbus packets to provide both authentication and message-integrity protection.
+
+The protocol also supports the transmission of role-based access control information using an X.509v3 extension to authorise the request of the Client.
+Modbus Security will use a new port; traditional Modbus uses port 502. The new Modbus Security protocol will utilise **port 802**.

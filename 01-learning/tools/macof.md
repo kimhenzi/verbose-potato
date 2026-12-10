@@ -2,7 +2,7 @@ A tool from the `dsniff` package (a set of password sniffing and network traffic
 
 # MAC Overflow
 
-floods the local network with random MAC addresses--causing some switches to fail open in repeating mode, facilitating sniffing
+Floods the local network with random MAC addresses--causing some switches to fail-open in repeating mode, facilitating sniffing
 
 ## Options
 - `-i *interface`: Specify the interface to send on.
@@ -21,7 +21,8 @@ One of the standard tools used to run **MAC flooding attack** (the local network
 
 ## MAC Flooding Attack
 - Overwhelms a switch's address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.
-- The attack exhausts a finite **content addressable memory (CAM)** table, usually with the `macof` tool, until the switch fails open.
+  - Once the table is full, the switch can no longer learn legitimate mappings and enters fail-open mode, broadcasting unknown-destination traffic out all ports, which lets the attacker capture traffic meant for other hosts. The attacker, connected to any port, then sniffs traffic, influding credentials and session data, that they would normally never see on a switched network. (Sources: trainingcamp.com)
+- The attack exhausts a finite **content addressable memory (CAM)** table, usually with the `macof` tool, until the switch fails-open.
 - MAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.
 
 A MAC flooding attack deliberately exhausts a switch's MAC address table by sending frames with numerous spoofed source MAC addresses. 

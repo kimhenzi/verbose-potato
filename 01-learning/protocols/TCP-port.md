@@ -1,3 +1,16 @@
+## TCP Port 3
+### ComprssNET
+(De-assigned in February 2025 and remains "Reserved" status)
+
+CompressNET was a protocol for compressing data in transit; compress packets before sending them, decompress on arrival, save bandwidth
+
+### Security
+Port 3 has no legitimate listening on modern systems.
+Some security databases have flagged port 3 as historically associated with trojan activity, though thisis not specific to the port itself.
+Malware can bind to any port, and low-numbered ports with no expected service make convenient hiding spots precisely because no one monitors them.
+(Sources: connected.app)
+
+
 ## TCP Port 502
 The complete Modbus TCP/IP Application Data Unit is embedded into the data field of a standard TCP frame and sent via TCP to well-known system port 502, which is specifically reserved for Modbus applications.
 

@@ -120,7 +120,7 @@ ul.task-list li input[type="checkbox"] {
 <p>A tool from the <code>dsniff</code> package (a set of password sniffing and network traffic analysis tools written by security researcher and startup founder Dug Song to parse different application protocols and extract relevant information)</p>
 <section id="mac-overflow" class="level1">
 <h1>MAC Overflow</h1>
-<p>floods the local network with random MAC addresses–causing some switches to fail open in repeating mode, facilitating sniffing</p>
+<p>Floods the local network with random MAC addresses–causing some switches to fail-open in repeating mode, facilitating sniffing</p>
 <section id="options" class="level2">
 <h2 class="anchored" data-anchor-id="options">Options</h2>
 <ul>
@@ -138,8 +138,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="mac-flooding-attack" class="level2">
 <h2 class="anchored" data-anchor-id="mac-flooding-attack">MAC Flooding Attack</h2>
 <ul>
-<li>Overwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.</li>
-<li>The attack exhausts a finite <strong>content addressable memory (CAM)</strong> table, usually with the <code>macof</code> tool, until the switch fails open.</li>
+<li>Overwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.
+<ul>
+<li>Once the table is full, the switch can no longer learn legitimate mappings and enters fail-open mode, broadcasting unknown-destination traffic out all ports, which lets the attacker capture traffic meant for other hosts. The attacker, connected to any port, then sniffs traffic, influding credentials and session data, that they would normally never see on a switched network. (Sources: trainingcamp.com)</li>
+</ul></li>
+<li>The attack exhausts a finite <strong>content addressable memory (CAM)</strong> table, usually with the <code>macof</code> tool, until the switch fails-open.</li>
 <li>MAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.</li>
 </ul>
 <p>A MAC flooding attack deliberately exhausts a switch’s MAC address table by sending frames with numerous spoofed source MAC addresses. Once the table is full, the switch may be unable to learn legitimate MAC addresses. Frames destined for MAC addresses that are not in the table are then treated as unknown unicast traffic and flooded to all forwarding ports in the relevant VLAN.</p>
