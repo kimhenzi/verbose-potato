@@ -135,19 +135,6 @@ ul.task-list li input[type="checkbox"] {
 <p>(Sources: Ubuntu Manpage)</p>
 <p>One of the standard tools used to run <strong>MAC flooding attack</strong> (the local network with random MAC addresses, causing some switchees to fail open in repeating mode, facilitate <strong>sniffing</strong>) - <strong>Network sniffing:</strong> an adversary places an interface into a position to passibely collect credentials and other data crossing the wire</p>
 </section>
-<section id="mac-flooding-attack" class="level2">
-<h2 class="anchored" data-anchor-id="mac-flooding-attack">MAC Flooding Attack</h2>
-<ul>
-<li>Overwhelms a switch’s address table with fake MAC entries, causing frames to be sent to all forwarding ports in the relevant VLAN.
-<ul>
-<li>Once the table is full, the switch can no longer learn legitimate mappings and enters fail-open mode, broadcasting unknown-destination traffic out all ports, which lets the attacker capture traffic meant for other hosts. The attacker, connected to any port, then sniffs traffic, influding credentials and session data, that they would normally never see on a switched network. (Sources: trainingcamp.com)</li>
-</ul></li>
-<li>The attack exhausts a finite <strong>content addressable memory (CAM)</strong> table, usually with the <code>macof</code> tool, until the switch fails-open.</li>
-<li>MAC flooding differs from MAC spoofing. Flooding breaks switch memory, while spoofing impersonates one address to evade filtering.</li>
-</ul>
-<p>A MAC flooding attack deliberately exhausts a switch’s MAC address table by sending frames with numerous spoofed source MAC addresses. Once the table is full, the switch may be unable to learn legitimate MAC addresses. Frames destined for MAC addresses that are not in the table are then treated as unknown unicast traffic and flooded to all forwarding ports in the relevant VLAN.</p>
-<p>(Sources: Secure W2)</p>
-</section>
 <section id="output-from-the-macof-program" class="level2">
 <h2 class="anchored" data-anchor-id="output-from-the-macof-program">Output from the <code>macof</code> program</h2>
 <p>Macof generates between between 10,000 and 15,000 packets per second. Each packet is sent with random source and destination IP address. Also source and destination MAC address is different for each Ethernet frame</p>

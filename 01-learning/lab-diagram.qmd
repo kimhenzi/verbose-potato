@@ -21,7 +21,7 @@ format:
 ## Three Control Processes
 ### 1. High-speed magnetic levitation process (Maglev)
 **Maglev** (magnetic levitation): a method by which an object is suspended with no support other than magnetic fields (Sources: Wikipedia)
-  - The Maglev system is nonlinear, open-loop, unstable, time-varying, and frictionless
+  - The Maglev system is nonlinear, open-loop (a control system for an operation or process in which there is no self-correcting action as there is in a closed loop), unstable, time-varying, and frictionless
   - Basic principle of operation is to apply the voltage to an electromagnet to keep a ferromagnetic sphere levitated.
   - The controller maintains the equilibrium state of two forces (the gravitational and electromagnetic) to keep the sphere at a desired distance from the magnet.
   - The Process is extremely fast; the controller's sample time should be as short as 1 ms.
