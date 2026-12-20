@@ -34,3 +34,7 @@ Traditional cyber kill chain isn't suitable to model the **insider threat**.
 The Unified Kill Chain was developed in 2017 to overcome common critiques against the traditional cyber kill chain, by uniting and extending Lockheed Martin's kill chain and MITRE's ATT&CK frame work.
    
 (Sources: Wikipedia)
+
+# 1. Reconnaissance with `nmap`
+
+# 2.

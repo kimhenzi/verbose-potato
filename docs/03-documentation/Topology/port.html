@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>cyber-kill-chain – Verbose Potato</title>
+<title>port – Verbose Potato</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -117,48 +117,28 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<p>Developed by Lockheed Martin, cyber kill chain reveals the phases of a cyberattack: from early reconnaissance to the goal of data exfiltration. The kill chain can also be used as a management tool to help continuously improve network defence.</p>
-<section id="phases-of-the-intrusion-kill-chain" class="level2">
-<h2 class="anchored" data-anchor-id="phases-of-the-intrusion-kill-chain">Phases of the Intrusion Kill Chain</h2>
-<ol type="1">
-<li><strong>Reconnaissance</strong> - Research, identification, and selection of targets</li>
-<li><strong>Weaponisation</strong> - Create remote access malware weapon, such as a virus or worm, tailored to one or more vulnerabilities</li>
-<li><strong>Delivery</strong> - Transmission of weapon to target (e.g.&nbsp;via email attachments, websites, or USB drives)</li>
-<li><strong>Exploitation</strong> - Once delivered, the weapon’s code is triggered, exploiting vulnerable applications or systems</li>
-<li><strong>Installation</strong> - The weapon installs a backdoor on a target’s system allowing persistent access</li>
-<li><strong>Command &amp; Control</strong> - Outside server communicates with the weapons providing “hands on keyboard access” inside the target’s network</li>
-<li><strong>Actions on Objective</strong> - The attacker works to achieve the objective of the intrusion, which can include exfiltration or destruction of data, ransom, or intrusion of another target</li>
-</ol>
+<section id="span-switch-port-analyser" class="level2">
+<h2 class="anchored" data-anchor-id="span-switch-port-analyser">SPAN (Switch port Analyser)</h2>
+<p>The SPAN feature, which is sometimes called port mirroring or port monitoring, selects network traffic for analysis by a network analyser. The network analyser can be a Cisco Switch Probe device or other Remote Monitoring (RMON) probe.</p>
+<section id="how-it-works" class="level3">
+<h3 class="anchored" data-anchor-id="how-it-works">How it works</h3>
+<p>The SPAN feature was introduced on switches because of a fundamental difference that switches have with hubs. When a hub receives a packet on one port, the hub sends out a copy of that packet on all ports except on the one where the hub received the packet.</p>
+<p>After a switch boots, it starts to build up a Layer 2 forwarding table on the basis of the source MAC address of the different packets that the switch receives. After this forwarding table is built, the switch forwards traffic that is destined for a MAC address directly to the corresponding port.</p>
+<p>For example, to capture Ethernet traffic that is sent by host A to host B, and both are connected to a hub, just attach a sniffer to this hub. All other ports see the traffic between hosts A and B. On a switch, after the host B MAC address is learned, unicast traffic from A to B is only forwarded to the B port. Therefore, the sniffer does not see this traffic. In this configuration, the sniffer only captures traffic that is flooded to all ports, such as: * Broadcast traffic * Multicast traffic with CGMP or Internet Group Management Protocol (IGMP) snooping disabled * Unknown unicast traffic</p>
+<p>Unicast flooding occurs when the switch does not have the destination MAC in its <strong>content-addressable memory (CAM) table</strong>. The switch does not know where to send the traffic. The switch floods the packets to all the ports in the destination VLAN. (This is the vulnerability <strong>CAM table overflow attack</strong> utilises) An extra feature is necessary that artificially copies unicast packets that host A sends to the sniffer port: <strong>SPAN port</strong> The sniffer is attached to a port that is configured to receive a copy of every packet that host A sends. This port is called a SPAN port.</p>
 </section>
-<section id="defensive-courses-of-action" class="level2">
-<h2 class="anchored" data-anchor-id="defensive-courses-of-action">Defensive courses of action</h2>
-<ol type="1">
-<li><strong>Detect</strong> - Determine whether an intruder is present</li>
-<li><strong>Deny</strong> - Prevent information disclosure and unauthorised access</li>
-<li><strong>Disrupt</strong> - Stop or change outbound traffic (to attacker)</li>
-<li><strong>Degrade</strong> - Counter-attack command and control</li>
-<li><strong>Deceive</strong> - Interfere with command and control</li>
-<li><strong>Contain</strong> - <strong>Network segmentation</strong> changes</li>
-</ol>
-</section>
-<section id="alternatives-fireeyes-kill-chain" class="level2">
-<h2 class="anchored" data-anchor-id="alternatives-fireeyes-kill-chain">Alternatives: FireEye’s kill chain</h2>
-<ol type="1">
-<li><strong>Reconnaissance</strong> - Scan for vulnerabilities, researching potential entry points, and identifying potential targets within the organisation</li>
-<li><strong>Initial Intrusion</strong> - Exploit vulnerabilities in software or systems, utilising social engineering techniques to trick users, or using other methods to gain initial access</li>
-<li><strong>Establish a Backdoor</strong></li>
-<li><strong>Obtain User Credentials</strong> - Keylogging, phishing, or exploiting weak authentication mechanisms</li>
-<li><strong>Install Various Utilities</strong> - Remote access Trojans (RATs), keyloggers, etc.</li>
-<li><strong>Privilege Escalation / Lateral Movement / Data Exfiltration</strong></li>
-<li><strong>Maintain Persistence</strong> - Evade detection, update their tools, and adapting to any security measures put in place</li>
-</ol>
-</section>
-<section id="critiques" class="level2">
-<h2 class="anchored" data-anchor-id="critiques">Critiques</h2>
-<p>Traditional cyber kill chain isn’t suitable to model the <strong>insider threat</strong>. The Unified Kill Chain was developed in 2017 to overcome common critiques against the traditional cyber kill chain, by uniting and extending Lockheed Martin’s kill chain and MITRE’s ATT&amp;CK frame work.</p>
-<p>(Sources: Wikipedia)</p>
+<section id="span-terminology" class="level3">
+<h3 class="anchored" data-anchor-id="span-terminology">SPAN Terminology</h3>
+<ul>
+<li><strong>Reflector Port</strong> – A port that copies packet onto an RSPAN VLAN.</li>
+<li><strong>Source (SPAN) port</strong> – A port that is monitored with use of the SPAN feature.</li>
+<li><strong>Local SPAN</strong> – The SPAN feature is local when the monitored ports are all located on the same swith as the destination port.</li>
+<li><strong>Remote SPAN (RSPAN)</strong> – Some source ports are not located on the same switch as the destination port.</li>
+</ul>
+<p>(Sources: Cisco/Configuration Example and TechNotes)</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
